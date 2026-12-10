@@ -42,8 +42,8 @@ export function LoginForm({ onUserChange }) {
   return (
     <form className="account-form" onSubmit={handleSubmit}>
       <p className="muted">
-        Optional. With an account you can save fields under a name and use My Fields, the AI
-        checks and AI Diagnosis.
+        Optional. With an account you can save fields under a name and use My Fields, the SI
+        checks and SI Diagnosis.
       </p>
       <label>
         Username

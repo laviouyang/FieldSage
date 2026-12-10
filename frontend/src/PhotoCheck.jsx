@@ -103,7 +103,7 @@ export default function PhotoCheck() {
   return (
     <div className="photo-check">
       <p className="hint">
-        Upload or take a photo of the grass. TurfSage SI&apos;s Photo AI says which of 6 categories it
+        Upload or take a photo of the grass. FieldSage SI&apos;s Photo SI says which of 6 categories it
         looks most like. The photo is not stored, and its hidden GPS data is removed.
       </p>
       <input ref={upload} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={choose} />
@@ -138,7 +138,7 @@ export default function PhotoCheck() {
           </ul>
           {result.uncertain && (
             <p className="hint">
-              The top category is below {result.uncertain_cutoff_percent}%, so the AI doesn&apos;t pick one.
+              The top category is below {result.uncertain_cutoff_percent}%, so the SI model doesn&apos;t pick one.
             </p>
           )}
           {result.notes.map((n) => <p key={n} className="photo-note">{n}</p>)}

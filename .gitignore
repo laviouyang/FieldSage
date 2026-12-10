@@ -34,3 +34,6 @@ reference_articles/
 # Stage 11: CLIP embedding cache + trained photo model (made from photos whose licenses are not checked)
 ml_photo/cache/
 ml_photo/model/
+
+# Version 2.0 redesign before/after screenshots (about 6 MB; kept local only)
+docs/redesign_screenshots/

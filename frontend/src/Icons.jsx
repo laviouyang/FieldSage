@@ -27,6 +27,14 @@ const PATHS = {
   ruler: 'M3 17 17 3l4 4L7 21Z M7 13l2 2 M10 10l2 2 M13 7l2 2',
   // added 2026-11-26 for the photo AI on the homepage
   camera: 'M4 8h3l2-3h6l2 3h3v11H4Z M12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z',
+  // added 2026-12-09 for the Version 2.0 redesign (sidebar, risk badges)
+  home: 'M3 11.5 12 4l9 7.5 M5.5 9.5V20h13V9.5 M10 20v-5.5h4V20',
+  grid: 'M4 4h7v7H4Z M13 4h7v7h-7Z M4 13h7v7H4Z M13 13h7v7h-7Z',
+  help: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.5 M12 17h.01',
+  book: 'M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z M5 19.5A1.5 1.5 0 0 0 6.5 21H19 M9 7h6',
+  info: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z M12 11v5.5 M12 7.5h.01',
+  check: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z M8 12.5l2.7 2.7L16 9.8',
+  minus: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z M8 12h8',
 };
 
 export function Icon({ name, size = 24, className = '' }) {
@@ -49,10 +57,10 @@ export function Icon({ name, size = 24, className = '' }) {
   );
 }
 
-// The TurfSage SI logo (2026-11-27, student's own logo: References/logo.jpg, cut to a circle
+// The logo (2026-11-27, student's own logo: References/logo.jpg, cut to a circle
 // with a transparent outside -> public/logo.png; also the browser tab icon).
-// Version 2.0 (2026-12-06): the TurfSage SI logo is frontend/public/logo.svg (a sage leaf with a
-// satellite orbit). To swap in your own logo, replace that file; if your file has another name
+// Version 2.0: the FieldSage SI logo is frontend/public/logo.svg (a leaf inside a satellite orbit
+// ring, redrawn 2026-12-09). To swap in your own logo, replace that file; if your file has another name
 // or type (for example logo.png), change LOGO_SRC here and the "icon" line in index.html.
 // (The earlier logo is still at public/logo.png.)
 export const LOGO_SRC = '/logo.svg';

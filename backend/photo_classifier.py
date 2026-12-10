@@ -52,7 +52,7 @@ CLASS_NAMES = {
 NOT_A_DIAGNOSIS = "Preliminary AI result — it can be wrong. Confirm with a turf expert before treating."  # name kept; wording changed 2026-11-26
 DORMANCY_NOTE = "Brown grass may be normal winter dormancy."
 DORMANCY_MONTHS = {11, 12, 1, 2, 3}  # November to March (student's choice)
-LABEL = "Photo check (AI): looks most like… — preliminary AI result"
+LABEL = "Photo check (SI): looks most like… — preliminary AI result"
 
 
 class PhotoError(Exception):

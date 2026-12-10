@@ -11,18 +11,18 @@ import { SiteFooter, SiteNav } from './SiteChrome.jsx';
 
 const STEPS = [
   { icon: 'draw', title: 'Draw Your Field', text: 'Search a park or school and outline the turf on the map. A field can be several shapes (for fields with walkways between them), and you can cut out dirt infields and tracks.' },
-  { icon: 'satellite', title: 'Satellite + AI Analysis', text: 'TurfSage SI downloads the least-cloudy Sentinel-2 image, removes clouds and shadows, and compares greenness and leaf moisture with what the AI expected from recent weather.' },
+  { icon: 'satellite', title: 'Satellite + SI Analysis', text: 'FieldSage SI downloads the least-cloudy Sentinel-2 image, removes clouds and shadows, and compares greenness and leaf moisture with what the SI model expected from recent weather.' },
   { icon: 'target', title: 'Inspect the Right Spots First', text: 'The map highlights the areas that may warrant a closer look, so the grounds crew walks to those spots first and sees for themselves.' },
-  { icon: 'camera', title: 'Check a Photo on the Spot', text: 'Take a photo of the patch. The Photo AI says which of 6 categories it looks most like: a preliminary analysis for a turf expert to confirm.' },
-  { icon: 'chat', title: 'Ask the AI Agent and Explore', text: 'Ask TurfSage SI anything about your fields: which one needs a visit first, how greenness changed since the last image, what a dry or hot spell might do, or what the Photo AI saw in a photo. It answers from your field’s real data, with dates.' },
+  { icon: 'camera', title: 'Check a Photo on the Spot', text: 'Take a photo of the patch. The Photo SI says which of 6 categories it looks most like: a preliminary analysis for a turf expert to confirm.' },
+  { icon: 'chat', title: 'Ask the SI Agent and Explore', text: 'Ask FieldSage SI anything about your fields: which one needs a visit first, how greenness changed since the last image, what a dry or hot spell might do, or what the Photo SI saw in a photo. It answers from your field’s real data, with dates.' },
 ];
 
 const SECTIONS = [
   ['data', 'Satellite Data'],
   ['rule', 'The Inspection Flag'],
-  ['weather-ai', 'The Weather AI'],
-  ['photo-ai', 'The Photo AI'],
-  ['assistant', 'The AI Assistant'],
+  ['weather-ai', 'The Weather SI'],
+  ['photo-ai', 'The Photo SI'],
+  ['assistant', 'The SI Assistant'],
 ];
 
 export default function HowItWorksPage() {
@@ -110,7 +110,7 @@ export default function HowItWorksPage() {
             </section>
 
             <section id="weather-ai">
-              <h2>The Weather AI</h2>
+              <h2>The Weather SI</h2>
               <p>
                 A gradient-boosting model (scikit-learn) learned how the NDVI of 22 Denver-area fields
                 changed 7–20 days after a clear image, from 38,342 real image pairs (2019–2025) and
@@ -122,13 +122,13 @@ export default function HowItWorksPage() {
                 <strong>How sure is it?</strong> Every forecast comes with a likely range: the
                 prediction ± 0.09 NDVI. That band is the 80th-percentile error on 12 fields the
                 model never saw. On 10 other fields it was tested on, the real value landed inside
-                the range 82% of the time for 2025 images and 81% of the time for fields the AI never
+                the range 82% of the time for 2025 images and 81% of the time for fields the SI model never
                 saw (coverage per field ran from 69% to 93%, so it is an average, not a promise).
               </p>
             </section>
 
             <section id="photo-ai">
-              <h2>The Photo AI</h2>
+              <h2>The Photo SI</h2>
               <p>
                 OpenAI&apos;s CLIP image model turns a photo into 512 numbers, and our own
                 logistic-regression classifier turns those into 6 category percentages. Below 75% (a
@@ -139,14 +139,14 @@ export default function HowItWorksPage() {
             </section>
 
             <section id="assistant">
-              <h2>The AI Assistant</h2>
+              <h2>The SI Assistant</h2>
               <p>
                 Google Gemini writes the answers, but only from read-only tools that return your
                 field&apos;s real results. The server checks every answer: numbers must come from the
                 tools, and watering amounts, cause claims and specific disease or pest names are blocked.
               </p>
               <p>
-                Test results for the Weather AI and the Photo AI are on the <Link to="/#trust">homepage</Link>; where every
+                Test results for the Weather SI and the Photo SI are on the <Link to="/#trust">homepage</Link>; where every
                 number and method comes from is on the <Link to="/sources">Sources</Link> page.
               </p>
               <p><Link to="/login" className="btn btn-primary">Get Started</Link></p>

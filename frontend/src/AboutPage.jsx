@@ -26,7 +26,7 @@ export default function AboutPage() {
         <header className="about-hero">
           <div className="container">
             <p className="eyebrow">About</p>
-            <h1>About TurfSage SI, and What It Can&apos;t Do</h1>
+            <h1>About FieldSage SI, and What It Can&apos;t Do</h1>
           </div>
         </header>
 
@@ -44,14 +44,14 @@ export default function AboutPage() {
             <section id="project">
               <h2>The Project</h2>
               <p>
-                TurfSage SI (called SpectralTurf AI before Version 2.0) is a high-school project by Yuanzhi (Lavi) Ouyang. It started from one
+                FieldSage SI (called SpectralTurf AI before Version 2.0) is a high-school project by Yuanzhi (Lavi) Ouyang. It started from one
                 question: can free satellite images tell a grounds crew which part of a big grass field
                 to walk to first?
               </p>
               <p>
                 It is <strong>decision support</strong>. It points to where to look and says how sure it
                 is. It does not control irrigation, tell anyone how much to water, or replace a turf
-                expert: Photo AI results are preliminary, and a person always checks the field before
+                expert: Photo SI results are preliminary, and a person always checks the field before
                 acting.
               </p>
               <p>
@@ -64,7 +64,7 @@ export default function AboutPage() {
               <h2>Grass Regions</h2>
               <p>
                 The region is only a label; the satellite math is the same everywhere. Only Region 3
-                (Northern &amp; Central Plains) is validated, because the baseline, color cutoff and AI
+                (Northern &amp; Central Plains) is validated, because the baseline, color cutoff and SI
                 were made from Denver-area fields. The region map is my own approximation, not an official
                 USDA map (sources on the <Link to="/sources#regions">Sources</Link> page).
               </p>
@@ -77,13 +77,13 @@ export default function AboutPage() {
                 <li>One image is one day; thin haze can slip past cloud masking.</li>
                 <li>Dormant grass, other grass types and artificial turf can look low without a problem.</li>
                 <li>Low values say <em>where</em> to look, never <em>why</em>.</li>
-                <li>The Photo AI learned mostly from public datasets and articles, not real sports fields, so real-world accuracy may be lower.</li>
+                <li>The Photo SI learned mostly from public datasets and articles, not real sports fields, so real-world accuracy may be lower.</li>
               </ul>
             </section>
 
             <section id="privacy">
               <h2>Safety &amp; Privacy</h2>
-              <p>In plain English, here is what TurfSage SI keeps, what it never keeps, and what you control.</p>
+              <p>In plain English, here is what FieldSage SI keeps, what it never keeps, and what you control.</p>
 
               <h3>What Is Stored</h3>
               <ul>
@@ -91,20 +91,20 @@ export default function AboutPage() {
                 <li><strong>Your password, only as a scrypt hash.</strong> The password itself is never stored, so nobody (including us) can read it. Because there is no email, a forgotten password can&apos;t be reset.</li>
                 <li><strong>Your saved fields and analyses:</strong> the outline you drew, the areas you cut out, the name you typed, the dates and the result numbers. Only you can see them.</li>
                 <li><strong>Login sessions:</strong> only a SHA-256 hash of each session token, for up to 30 days.</li>
-                <li><strong>Usage counts</strong> on the public site (how many analyses, AI checks and questions per day), to enforce the limits below.</li>
+                <li><strong>Usage counts</strong> on the public site (how many analyses, SI checks and questions per day), to enforce the limits below.</li>
                 <li>Satellite and weather downloads are cached without any link to an account.</li>
               </ul>
 
               <h3>What Is Never Stored</h3>
               <ul>
                 <li><strong>Photos.</strong> A photo is checked on our server and then discarded. No file is written and nothing goes into the database (an automated test checks this). Its hidden GPS data is removed before it is checked.</li>
-                <li>Your questions to the AI agent and its answers are not saved by TurfSage SI.</li>
+                <li>Your questions to the SI agent and its answers are not saved by FieldSage SI.</li>
                 <li>Results of an analysis you did not save.</li>
               </ul>
 
               <h3>What Is Sent to Gemini</h3>
               <p>
-                The AI agent&apos;s answers are written by Google Gemini. It receives <strong>your
+                The SI agent&apos;s answers are written by Google Gemini. It receives <strong>your
                 question</strong> and <strong>field data</strong>: the numbers, dates and data-quality
                 notes for the field you picked. It never receives usernames, passwords, field names,
                 map coordinates or photos. Fields are called &ldquo;screen&rdquo; or
@@ -115,17 +115,17 @@ export default function AboutPage() {
               <h3>Limits That Protect the Site</h3>
               <ul>
                 <li>5 wrong passwords for one username within 15 minutes locks that username for 15 minutes.</li>
-                <li>Per day for each logged-in user: 30 new satellite analyses, 200 AI checks, 40 questions to the AI agent and 50 photo checks. Visitors and the whole site have their own daily limits.</li>
+                <li>Per day for each logged-in user: 30 new satellite analyses, 200 SI checks, 40 questions to the SI agent and 50 photo checks. Visitors and the whole site have their own daily limits.</li>
                 <li>At most 5 questions per minute, each at most 500 characters.</li>
               </ul>
               <p className="muted">These numbers are project choices. The daily limits apply on the public website, not when the app runs on your own computer.</p>
 
-              <h3>Checks on the AI</h3>
+              <h3>Checks on SI Answers</h3>
               <ul>
-                <li><strong>Every AI answer is checked</strong> before you see it: each number and date must come from your field&apos;s real data. An answer with an unsupported number is not shown.</li>
+                <li><strong>Every SI answer is checked</strong> before you see it: each number and date must come from your field&apos;s real data. An answer with an unsupported number is not shown.</li>
                 <li><strong>No watering orders.</strong> Answers with watering amounts or schedules are blocked, and so are claims about the cause of a problem and specific disease or pest names.</li>
-                <li><strong>A flag is a reason to inspect, not a diagnosis.</strong> &ldquo;May warrant inspection&rdquo; means &ldquo;go and look&rdquo;. Photo AI results are preliminary and should be confirmed by a turf expert.</li>
-                <li>Forecasts come with a likely range and its measured accuracy, so you can see how sure the AI is.</li>
+                <li><strong>A flag is a reason to inspect, not a diagnosis.</strong> &ldquo;May warrant inspection&rdquo; means &ldquo;go and look&rdquo;. Photo SI results are preliminary and should be confirmed by a turf expert.</li>
+                <li>Forecasts come with a likely range and its measured accuracy, so you can see how sure the SI model is.</li>
               </ul>
 
               <h3>Your Controls</h3>

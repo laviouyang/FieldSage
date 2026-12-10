@@ -14,6 +14,7 @@ import { rankMyFields } from './api.js';
 const today = () => new Date().toLocaleDateString('en-CA');
 // Stage 12 (2026-12-06): likely range next to the AI's expected value.
 import { likelyText } from './rangeText.js';
+import { RiskPill } from './RiskPill.jsx'; // Version 2.0 redesign: icon + word badge
 
 const signed = (x) => `${x > 0 ? '+' : ''}${x.toFixed(3)}`;
 
@@ -44,7 +45,7 @@ function RankedField({ entry, onShow }) {
             Latest clear satellite image: <strong>{result.last_image_date}</strong>, field NDVI{' '}
             {result.actual_ndvi.toFixed(3)}
             {check.status === 'ok' && (
-              <> (AI expected {check.expected_ndvi.toFixed(3)}
+              <> (SI expected {check.expected_ndvi.toFixed(3)}
                 {likelyText(check.expected_range) && <>, {likelyText(check.expected_range)}</>}; the image is{' '}
                 {signed(check.difference)} from expected)</>
             )}
@@ -53,8 +54,8 @@ function RankedField({ entry, onShow }) {
             <strong>{check.message}</strong>
           </p>
           <p>
-            Next-week risk (to {risk.target_date}): <strong>{risk.level}</strong>
-            {risk.predicted_change !== undefined && <> — AI expects {signed(risk.predicted_change)} NDVI</>}
+            Next-week risk (to {risk.target_date}): <RiskPill level={risk.level} />
+            {risk.predicted_change !== undefined && <> — SI expects {signed(risk.predicted_change)} NDVI</>}
             {risk.predicted_ndvi !== undefined && likelyText(risk.predicted_range) && (
               <> (NDVI {risk.predicted_ndvi.toFixed(2)}, {likelyText(risk.predicted_range)})</>
             )}
@@ -101,7 +102,7 @@ export default function MyFields({ user, onShow }) {
   return (
     <div className="my-fields">
       <p className="muted">
-        The AI checks each field you have saved and lists which ones to check first this week.
+        FieldSage SI checks each field you have saved and lists which ones to check first this week.
       </p>
       <div className="dates">
         <label>
@@ -117,7 +118,7 @@ export default function MyFields({ user, onShow }) {
 
       {ranking && ranking.status === 'off_season' && (
         <p className="inspect-card inspect-unknown">
-          <strong>{ranking.message}</strong> The AI only works April–October. To try it now, pick a
+          <strong>{ranking.message}</strong> The SI model only works April–October. To try it now, pick a
           “Check as of” date in a past growing season (for example 2026-08-15).
         </p>
       )}

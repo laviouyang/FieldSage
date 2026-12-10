@@ -98,17 +98,17 @@ REGIONS = [
 ]
 
 data = {
-    "about": ("SpectralTurf grass regions (made 2026-11-25). A SIMPLIFIED project map: boundaries are "
+    "about": ("FieldSage SI grass regions (made 2026-11-25). A SIMPLIFIED project map: boundaries are "
               "approximate, redrawn by hand following the layout of the 'Grass Types USA' map by Simple "
               "Lawn Solutions (a visual reference, not a scientific source), within the cool-season / "
               "transition / warm-season framework in the 'framework' sources; each region's grass list comes from that region's "
               "own university extension source. Not an official USDA map. Only Region 3 (Denver-area "
-              "fields) has a validated healthy-turf baseline and AI model."),
+              "fields) has a validated healthy-turf baseline and SI model."),
     "validated_region": 3,
     "validated_note": ("Validated with Denver-area fields only: the healthy-turf baseline, color cutoff "
-                       "and AI model were made from Denver-area fields."),
+                       "and SI model were made from Denver-area fields."),
     "not_validated_note": ("Not validated for this region yet. The healthy-turf baseline (NDVI 0.5, NDMI 0), "
-                           "the color cutoff (NGRDI 0.15) and the AI model were made from Denver-area fields, "
+                           "the color cutoff (NGRDI 0.15) and the SI model were made from Denver-area fields, "
                            "so their results here may not be accurate. The within-field check (comparing "
                            "the field with itself) still works anywhere."),
     "sources": SOURCES,

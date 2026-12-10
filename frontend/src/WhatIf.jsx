@@ -13,6 +13,7 @@ import { getWhatIfLimits, runWhatIf } from './api.js';
 const today = () => new Date().toLocaleDateString('en-CA');
 // Stage 12 (2026-12-06): likely range next to the scenario estimate.
 import { likelyText } from './rangeText.js';
+import { RiskPill } from './RiskPill.jsx'; // Version 2.0 redesign: icon + word badge
 
 const signed = (x) => `${x > 0 ? '+' : ''}${x.toFixed(3)}`;
 const WAIT_MS = 600; // wait until the slider stops moving before asking the backend
@@ -36,7 +37,7 @@ function Estimate({ name, result }) {
         <br />
         Estimated NDVI on {result.target_date}: <strong>{result.predicted_ndvi.toFixed(3)}</strong> (
         {signed(result.predicted_change)}{likelyText(result.predicted_range) && <>; {likelyText(result.predicted_range)}</>}).
-        Risk: <strong>{result.risk_level}</strong>
+        Risk: <RiskPill level={result.risk_level} />
       </p>
       {result.geometry_note && <p className="muted">{result.geometry_note}</p>}
     </li>
@@ -113,7 +114,7 @@ export default function WhatIf({ geometry, exclude, user, fieldLabel = 'Field on
     <div className="what-if">
       <p className="muted">
         Pick weather for the {days} days after a field&apos;s latest clear satellite image and see
-        what the AI model estimates. Works for the field on the map
+        what the SI model estimates. Works for the field on the map
         {user ? ' and your saved fields' : ' (log in to include your saved fields)'}.
       </p>
 
@@ -140,7 +141,7 @@ export default function WhatIf({ geometry, exclude, user, fieldLabel = 'Field on
       {limits.month_note && <p className="muted">{limits.month_note}.</p>}
       <p className="muted"><strong>{limits.heat_note}</strong></p>
       <p className="muted">
-        Slider ranges = what the AI saw in training (2019–2025). Some combinations can still be
+        Slider ranges = what the SI model saw in training (2019–2025). Some combinations can still be
         outside it; then you get a warning instead of a number.
       </p>
 
@@ -163,7 +164,7 @@ export default function WhatIf({ geometry, exclude, user, fieldLabel = 'Field on
         </button>
       )}
       {nothingToRun && <p className="muted">Draw a field on the map{user ? ' or tick “Also show My Fields”' : ''} first.</p>}
-      {started && busy && <p className="muted">Running the AI model…</p>}
+      {started && busy && <p className="muted">Running the SI model…</p>}
       {error && <p className="problems-box">{error}</p>}
 
       {started && answer && (
@@ -189,11 +190,11 @@ export default function WhatIf({ geometry, exclude, user, fieldLabel = 'Field on
           {answer.my_fields && answer.my_fields.length === 0 && (
             <p className="muted">You have no saved fields yet.</p>
           )}
-          {rangeInfo && <p className="range-note"><strong>How sure is the AI?</strong> {rangeInfo.sentence}</p>}
+          {rangeInfo && <p className="range-note"><strong>How sure is the SI model?</strong> {rangeInfo.sentence}</p>}
           <p className="muted">{answer.pattern_note}</p>
           {et0Note && <p className="muted">{et0Note}</p>}
           <p className="muted">
-            Risk: High = estimated drop at least 2× the AI&apos;s typical error, Medium = at least 1×
+            Risk: High = estimated drop at least 2× the SI model&apos;s typical error, Medium = at least 1×
             (project choices). {answer.accuracy_note}
           </p>
           <p className="muted">{answer.credits.join(' · ')}</p>

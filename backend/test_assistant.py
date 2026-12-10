@@ -133,7 +133,7 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
           latest["kind"] == "observation" and latest["image_date"] == "2026-08-05")
     evo = run_tool(ctx_a, "get_expected_vs_observed", field_id="field-2")
     check("7. expected vs observed labels observation / AI estimate / forecast",
-          evo["observation"]["kind"] == "observation" and evo["ai_estimate"]["kind"].startswith("AI estimate")
+          evo["observation"]["kind"] == "observation" and evo["ai_estimate"]["kind"].startswith("SI estimate")
           and evo["forecast"]["kind"] == "forecast")
     history = run_tool(ctx_a, "get_field_history", field_id="field-1")
     check("8. field history has the saved analysis and the clear images",
@@ -285,7 +285,7 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
     check("35. logged in: the endpoint answers from Alice's own fields only",
           r.status_code == 200 and [f["field_id"] for f in result["fields"]] == ["screen", "field-1", "field-2"])
     check("36. the answer carries the 'Confirm in person' label",
-          r.json()["label"] == "AI-generated explanation based on TurfSage SI data. Confirm in person.")
+          r.json()["label"] == "AI-generated explanation based on FieldSage SI data. Confirm in person.")
     assistant.limiter = assistant.RateLimiter(per_minute=2)
     assistant.call_gemini = lambda contents: text("Not enough data.")
     codes = [client.post("/api/ai/ask", json={"question": "Hi", "as_of": "2026-08-15"}, headers=auth_a).status_code

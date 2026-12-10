@@ -63,7 +63,7 @@ def range_sentence(range_80):
     year, fields = test["coverage_2025"], test["coverage_unseen_fields"]
     aim = round(range_80["level"] * 100)
     text = (f"The \"likely\" range is the prediction ± {range_80['half_width']:.2f} NDVI. In tests on data "
-            f"the AI never saw, the real value landed inside it {year:.0%} of the time on 2025 images "
+            f"the SI model never saw, the real value landed inside it {year:.0%} of the time on 2025 images "
             f"({out_of_ten(year)}) and {fields:.0%} of the time on fields it never saw "
             f"({out_of_ten(fields)}). It aims for {aim}%.")
     low = min(year, fields)

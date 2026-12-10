@@ -5,6 +5,7 @@
  * UI redesign (2026-11-23): big key numbers at the top, and each part is a card you can
  * open or close. The wording and the numbers shown are the same as before.
  */
+import { InspectionPill } from './RiskPill.jsx';
 
 const LAYERS = [
   { id: 'inspection', label: 'Inspection' },
@@ -158,18 +159,34 @@ export default function Results({ result, layer, onLayerChange }) {
           <span className="muted">Region boundaries are approximate.</span>
         </div>
       )}
-      {/* Key numbers. NDVI/NDMI are only shown when there is enough clear data (same rule as the table). */}
+      {/* Key numbers. NDVI/NDMI are only shown when there is enough clear data (same rule as the table).
+          Version 2.0 redesign (2026-12-09): the main ones are big stat cards; the inspection result
+          is a pill badge (icon + words). Same numbers as before. */}
+      <div className="stat-cards">
+        <div className="stat-card stat-card-wide">
+          <span className="stat-label">Inspection Result</span>
+          <InspectionPill inspection={result.inspection} />
+        </div>
+        {enoughData && (
+          <div className="stat-card">
+            <span className="stat-label">Median NDVI</span>
+            <span className="stat-number">{ndvi.median}</span>
+            <span className="stat-sub">greenness, 10 m</span>
+          </div>
+        )}
+        {enoughData && result.inspection.low_fraction !== undefined && (
+          <div className="stat-card">
+            <span className="stat-label">Low Pixels</span>
+            <span className="stat-number">{Math.round(result.inspection.low_fraction * 100)}%</span>
+            <span className="stat-sub">notably less green than this field (pink)</span>
+          </div>
+        )}
+      </div>
       <div className="key-numbers">
         <div className="key-number">
           <span className="key-value">{observation.date}</span>
           <span className="key-label">image date</span>
         </div>
-        {enoughData && (
-          <div className="key-number">
-            <span className="key-value">{ndvi.median}</span>
-            <span className="key-label">NDVI median (greenness)</span>
-          </div>
-        )}
         {enoughData && (
           <div className="key-number">
             <span className="key-value">{ndmi.median}</span>

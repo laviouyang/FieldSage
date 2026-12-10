@@ -35,8 +35,9 @@ import AskSpectralTurf from './AskSpectralTurf.jsx';
 import Panel from './Panel.jsx';
 import FieldPicker, { distinctFields } from './FieldPicker.jsx';
 import { AccountMenu, EmptyState, ResultsSkeleton, Spinner } from './AppChrome.jsx';
-import { Icon, Logo } from './Icons.jsx';
+import { Icon } from './Icons.jsx';
 import { Link, navigate } from './router.jsx';
+import SideNav from './SideNav.jsx'; // Version 2.0 redesign: left sidebar / phone tab bar
 import Modal from './Modal.jsx';
 import PrivacyControls from './PrivacyControls.jsx'; // Version 2.0: download my data / delete my account
 import PhotoCheck, { AI_DISCLAIMER } from './PhotoCheck.jsx'; // Stage 11 (2026-11-26): "Check a photo"
@@ -273,7 +274,7 @@ export default function App() {
     if (!regionId || regionId === VALIDATED_REGION) return null;
     return (
       <p className="notice notice-warn">
-        ⚠ This field is in Region {regionId}: {regionById(regionId).name}. The AI model was trained only on
+        ⚠ This field is in Region {regionId}: {regionById(regionId).name}. The SI model was trained only on
         Denver-area fields (Region 3), so it is not validated for this region yet.
       </p>
     );
@@ -284,10 +285,11 @@ export default function App() {
   const TABS = [
     { id: 'analyze', label: 'Analyze', icon: 'draw' },
     { id: 'myfields', label: 'My Fields', icon: 'list', needsAccount: true },
-    { id: 'aicheck', label: 'AI Check', icon: 'chart', needsAccount: true },
+    { id: 'aicheck', label: 'SI Check', icon: 'chart', needsAccount: true },
     // 2026-11-26 (student + mentor): tab renamed "Ask AI" -> "AI Diagnosis"; photo check first, then Ask.
-    { id: 'ask', label: 'AI Diagnosis', icon: 'chat', needsAccount: true },
+    { id: 'ask', label: 'SI Diagnosis', icon: 'chat', needsAccount: true },
   ];
+  const currentTab = TABS.find((t) => t.id === tab) || TABS[0];
 
   // Version 2: My Fields, AI Check and Ask AI need an account. This is what they show instead.
   function loginNeeded(icon, title) {
@@ -302,7 +304,7 @@ export default function App() {
         )}
       >
         <p>
-          My Fields, the AI checks and AI Diagnosis need a free account (username and password only).
+          My Fields, the SI checks and SI Diagnosis need a free account (username and password only).
           Analyzing a field works without one.
         </p>
       </EmptyState>
@@ -315,47 +317,55 @@ export default function App() {
 
   return (
     <div className="app-shell" data-sheet={sheetOpen ? 'open' : 'closed'} data-panel={panelHidden ? 'hidden' : 'shown'}>
-      {/* ---- Slim top bar: logo, place search, account ---- */}
-      <header className="app-topbar">
-        <Link to="/" className="brand" aria-label="TurfSage SI home">
-          <Logo size={30} />
-          <span className="brand-name">TurfSage SI</span>
-        </Link>
-        {/* Version 2: the place search moved into the Analyze tab (student request). */}
-        {!user ? (
-          // Version 2: logging in happens on the separate /login page, not inside the app.
-          <Link to="/login" className="account-login">
-            <Icon name="user" size={18} />
-            <span className="account-label">Log In</span>
-          </Link>
-        ) : (
-        <AccountMenu user={user} open={accountOpen} onOpenChange={setAccountOpen}>
-          <AccountPanel
-            user={user}
-            onUserChange={setUser}
-            onLogOut={handleLogOut}
-            history={history}
-            historyError={historyError}
-            onShow={(item) => {
-              handleShowSaved(item);
-              setAccountOpen(false);
-              openTab('analyze');
-            }}
-            onDelete={handleDelete}
-          />
-          {user && (
-            <PrivacyControls
-              user={user}
-              onDeleted={() => {
-                setUser(null);
-                setAccountOpen(false);
-                setAccountNotice('Your account and everything saved under it were permanently deleted.');
-              }}
-            />
-          )}
-        </AccountMenu>
+      {/* ---- Version 2.0 redesign (2026-12-09): left sidebar (bottom tab bar on phones) with the
+           logo, the tool tabs, the website links and the account. Same tabs and account menu. ---- */}
+      <SideNav
+        appLink={false}
+        tools={TABS.map((t) => ({
+          ...t,
+          selected: tab === t.id,
+          onSelect: () => openTab(t.id),
+          locked: t.needsAccount && !user,
+          dot: t.id === 'aicheck' && result && user,
+        }))}
+        account={(
+          <>
+            {!user ? (
+              // Version 2: logging in happens on the separate /login page, not inside the app.
+              <Link to="/login" className="account-login">
+                <Icon name="user" size={18} />
+                <span className="account-label">Log In</span>
+              </Link>
+            ) : (
+            <AccountMenu user={user} open={accountOpen} onOpenChange={setAccountOpen}>
+              <AccountPanel
+                user={user}
+                onUserChange={setUser}
+                onLogOut={handleLogOut}
+                history={history}
+                historyError={historyError}
+                onShow={(item) => {
+                  handleShowSaved(item);
+                  setAccountOpen(false);
+                  openTab('analyze');
+                }}
+                onDelete={handleDelete}
+              />
+              {user && (
+                <PrivacyControls
+                  user={user}
+                  onDeleted={() => {
+                    setUser(null);
+                    setAccountOpen(false);
+                    setAccountNotice('Your account and everything saved under it were permanently deleted.');
+                  }}
+                />
+              )}
+            </AccountMenu>
+            )}
+          </>
         )}
-      </header>
+      />
 
       {accountNotice && (
         <p className="account-notice" role="status">
@@ -365,6 +375,7 @@ export default function App() {
       )}
 
       <div className="app-stage">
+        <div className="map-card">
         <MapView
           polygon={polygon}
           onPolygonChange={handlePolygonChange}
@@ -383,6 +394,12 @@ export default function App() {
           (date checked at one Colorado field; it can differ by place). The analysis uses Sentinel-2
           images from your chosen dates.
         </p>
+        {panelHidden && (
+          <button type="button" className="panel-reveal" onClick={() => setPanelHidden(false)}>
+            <Icon name="chevronLeft" size={18} /> Show Panel
+          </button>
+        )}
+        </div>
 
         {replaceAsk && (
           <Modal
@@ -420,14 +437,8 @@ export default function App() {
           </Modal>
         )}
 
-        {panelHidden && (
-          <button type="button" className="panel-reveal" onClick={() => setPanelHidden(false)}>
-            <Icon name="chevronRight" size={18} /> Show panel
-          </button>
-        )}
-
         {/* ---- Floating panel (desktop) / bottom sheet (phones) ---- */}
-        <aside className="float-panel" aria-label="TurfSage SI tools">
+        <aside className="float-panel" aria-label="FieldSage SI tools">
           <button
             type="button"
             className="sheet-handle"
@@ -437,24 +448,11 @@ export default function App() {
             <span className="handle-bar" aria-hidden="true" />
             <span className="visually-hidden">{sheetOpen ? 'Lower the panel' : 'Raise the panel'}</span>
           </button>
-          <div className="panel-tabs" role="tablist" aria-label="Tools">
-            {TABS.map((t) => (
-              <button
-                key={t.id}
-                type="button"
-                role="tab"
-                id={`tab-${t.id}`}
-                aria-selected={tab === t.id}
-                aria-controls={`tabpanel-${t.id}`}
-                className="panel-tab"
-                onClick={() => openTab(t.id)}
-              >
-                <Icon name={t.icon} size={18} />
-                <span>{t.label}</span>
-                {t.needsAccount && !user && <span className="tab-lock" title="Needs an account" aria-label="needs an account">🔒</span>}
-                {t.id === 'aicheck' && result && user && <span className="tab-dot" title="Ready for this field" />}
-              </button>
-            ))}
+          {/* The tool tabs are in the sidebar now; this header names the open tab. */}
+          <div className="side-panel-head">
+            <h1 className="side-panel-title">
+              <Icon name={currentTab.icon} size={20} /> {currentTab.label}
+            </h1>
             <button
               type="button"
               className="icon-button panel-hide"
@@ -462,7 +460,7 @@ export default function App() {
               aria-label="Hide the panel"
               title="Hide the panel"
             >
-              <Icon name="chevronLeft" size={18} />
+              <Icon name="chevronRight" size={18} />
             </button>
           </div>
 
@@ -722,7 +720,7 @@ export default function App() {
                     openTab('aicheck');
                   }}
                 >
-                  <Icon name="chart" size={18} /> See the AI Weather Check for This Field
+                  <Icon name="chart" size={18} /> See the SI Weather Check for This Field
                 </button>
               )}
 
@@ -749,12 +747,12 @@ export default function App() {
                 >
                   <p>
                     With a free account (username and password only), every analysis is saved, and
-                    the AI can rank your fields so the one that most needs a visit comes first.
+                    the SI model can rank your fields so the one that most needs a visit comes first.
                   </p>
                 </EmptyState>
               ) : (
                 <>
-                  <Panel id="v2-ranking" title="AI Priority Ranking" defaultOpen>
+                  <Panel id="v2-ranking" title="SI Priority Ranking" defaultOpen>
                     <MyFields user={user} onShow={handleShowSaved} />
                   </Panel>
                   <Panel id="v2-saved" title="Saved Fields" defaultOpen status={`${history.length}`}>
@@ -771,9 +769,9 @@ export default function App() {
 
             {/* ===== AI Check: Weather Check + What if? ===== */}
             <div role="tabpanel" id="tabpanel-aicheck" aria-labelledby="tab-aicheck" hidden={tab !== 'aicheck'}>
-              {!user ? loginNeeded('chart', 'Log in to use the AI checks') : (
+              {!user ? loginNeeded('chart', 'Log in to use the SI checks') : (
                 <>
-                  <Panel id="v2-weathercheck" title="AI Weather Check" defaultOpen>
+                  <Panel id="v2-weathercheck" title="SI Weather Check" defaultOpen>
                     <FieldPicker
                       label="Field to check"
                       value={checkField}
@@ -793,7 +791,7 @@ export default function App() {
                       ) : (
                         <EmptyState icon="chart" title="Analyze a Field First">
                           <p>
-                            After an analysis, the AI compares the newest clear image with what it expected
+                            After an analysis, the SI model compares the newest clear image with what it expected
                             from recent weather. Or pick one of your saved fields above.
                           </p>
                         </EmptyState>
@@ -831,13 +829,13 @@ export default function App() {
 
             {/* ===== AI Diagnosis (was "Ask AI"): photo check first, then Ask SpectralTurf ===== */}
             <div role="tabpanel" id="tabpanel-ask" aria-labelledby="tab-ask" hidden={tab !== 'ask'}>
-              {!user ? loginNeeded('chat', 'Log in to use AI Diagnosis') : (
+              {!user ? loginNeeded('chat', 'Log in to use SI Diagnosis') : (
                 <>
                 {/* Stage 11 (2026-11-26): photo classifier - "looks most like" (preliminary) */}
-                <Panel id="v2-photocheck" title="Photo AI Check" defaultOpen>
+                <Panel id="v2-photocheck" title="Photo SI Check" defaultOpen>
                   <PhotoCheck />
                 </Panel>
-                <Panel id="v2-ask" title="Ask TurfSage SI — Agent" defaultOpen>
+                <Panel id="v2-ask" title="Ask FieldSage SI — Agent" defaultOpen>
                   <FieldPicker
                     label="First, pick the field your questions are about"
                     value={askReady ? askField : ''}

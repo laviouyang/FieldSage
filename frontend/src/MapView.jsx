@@ -233,8 +233,19 @@ export default function MapView({
     drawnItemsRef.current = drawnItems;
     excludedItemsRef.current = excludedItems;
 
+    // Version 2.0 redesign (2026-12-09): the map is now a card next to the results panel, so its
+    // size changes when the panel is hidden or the window changes. Tell Leaflet, or it would
+    // leave gray gaps. (Layout only: nothing about drawing or the analysis changes.)
+    const resizeWatcher = typeof ResizeObserver !== 'undefined'
+      ? new ResizeObserver(() => map.invalidateSize({ pan: false }))
+      : null;
+    resizeWatcher?.observe(containerRef.current);
+
     // Clean up if the component is removed (also needed for React dev mode).
-    return () => map.remove();
+    return () => {
+      resizeWatcher?.disconnect();
+      map.remove();
+    };
   }, [onPolygonChange, onExclusionsChange, onEditingChange]);
 
   // When App switches editing on, show draggable corners.

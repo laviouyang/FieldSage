@@ -9,6 +9,8 @@ import './App.css';
 import './theme.css';
 import './site.css';
 import './appshell.css';
+// Version 2.0 redesign (2026-12-09): sidebar, dashboard layout and new component styles (last).
+import './redesign.css';
 
 import Site from './Site.jsx';
 

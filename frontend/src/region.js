@@ -25,7 +25,7 @@ export function polygonCenter(geojson) {
 
 export const OUTSIDE_COLORADO_MESSAGE =
   'This place is outside Colorado. The satellite measurements (NDVI, NDMI) are real anywhere, ' +
-  'but the AI was trained only on Colorado fields, and the inspection cutoffs were chosen from ' +
+  'but the SI model was trained only on Colorado fields, and the inspection cutoffs were chosen from ' +
   'Colorado fields, so the results here may not be accurate.';
 
 export const AVAILABLE_STATE = 'Colorado';

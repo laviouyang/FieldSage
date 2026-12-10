@@ -1,11 +1,13 @@
 /*
- * theme.css - TurfSage SI design system. THE ONE PLACE for interface colors.
- * (First added 2026-11-23 as the SpectralTurf redesign; recolored 2026-12-06 for Version 2.0.)
+ * theme.css - FieldSage SI design system. THE ONE PLACE for interface colors.
+ * (First added 2026-11-23 as the SpectralTurf redesign; recolored 2026-12-06 for Version 2.0;
+ * "Satellite Blue" tokens, Space Grotesk + Inter and 16 px card corners added 2026-12-09 for the
+ * Version 2.0 redesign. The new layout itself is in redesign.css.)
  * Loaded after App.css, so these rules restyle the existing components without changing them.
  *
- * Version 2.0 palette (interface only):
- *   background #F8FAFC, text/headers #0B1D2A, main accent #2563EB (buttons, links, active tabs),
- *   good results #22C55E, warning #EAB308, red #C94A3F kept for flagged items.
+ * Version 2.0 "Satellite Blue" palette (interface only):
+ *   background #F8FAFC, cards #FFFFFF, text #0B1D2A, muted text #5B6B7A, primary #2563EB
+ *   (buttons, links, active tabs), secondary #22C55E, warning #EAB308, red #C94A3F kept for flags.
  *
  * The older variable NAMES are kept (--forest, --teal, --mint, --cream, --gold) because many
  * rules use them; only their VALUES changed. New code should use the --accent / --good /
@@ -22,7 +24,11 @@
 :root {
   /* Version 2.0 names */
   --bg: #f8fafc;
+  --card: #ffffff;
   --text: #0b1d2a;
+  --muted: #5b6b7a;
+  --primary: #2563eb;
+  --secondary: #22c55e;
   --accent: #2563eb;
   --accent-hover: #1d4ed8;
   --accent-soft: #eff6ff;
@@ -43,8 +49,13 @@
   --red: #c94a3f;
 
   --ink: #0b1d2a;
-  --ink-muted: #475569;
-  --surface: #ffffff;
+  --ink-muted: var(--muted);
+  --surface: var(--card);
+  /* the dark sidebar (Version 2.0 redesign) */
+  --side-bg: #0b1d2a;
+  --side-text: #e2e8f0;
+  --side-muted: #94a3b8;
+  --side-hover: #16293a;
   --line: #e2e8f0;
   --line-strong: #cbd5e1;
   --mint-soft: var(--accent-soft);
@@ -61,15 +72,17 @@
   --s6: 64px;
   --s7: 96px;
 
-  --radius: 12px;
-  --radius-sm: 8px;
+  --radius: 16px;
+  --radius-sm: 10px;
   --radius-lg: 20px;
-  --shadow-sm: 0 1px 2px rgba(11, 29, 42, 0.06), 0 1px 3px rgba(11, 29, 42, 0.06);
-  --shadow: 0 4px 12px rgba(11, 29, 42, 0.08), 0 2px 4px rgba(11, 29, 42, 0.05);
+  --shadow-sm: 0 1px 2px rgba(11, 29, 42, 0.04), 0 2px 8px rgba(11, 29, 42, 0.05);
+  --shadow: 0 6px 20px rgba(11, 29, 42, 0.07), 0 2px 6px rgba(11, 29, 42, 0.04);
   --shadow-lg: 0 18px 48px rgba(11, 29, 42, 0.18), 0 4px 12px rgba(11, 29, 42, 0.08);
 
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-head: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-head: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --ease: 200ms ease; /* one speed for hovers and tab changes (150-250 ms) */
+  --sidebar-w: 248px;
 }
 
 /* ---------- Base ---------- */

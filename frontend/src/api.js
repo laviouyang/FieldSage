@@ -48,7 +48,7 @@ async function request(path, { method = 'GET', body } = {}) {
     });
   } catch {
     throw new Error(
-      'Could not reach the TurfSage SI backend. Make sure it is running ' +
+      'Could not reach the FieldSage SI backend. Make sure it is running ' +
         '(in the backend folder: uvicorn main:app --reload).'
     );
   }
@@ -120,7 +120,7 @@ export async function downloadMyData() {
   const file = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
   const link = document.createElement('a');
   link.href = URL.createObjectURL(file);
-  link.download = 'turfsage-si-my-data.json';
+  link.download = 'fieldsage-si-my-data.json';
   document.body.appendChild(link);
   link.click();
   link.remove();
@@ -183,7 +183,7 @@ export async function classifyPhoto(blob) {
   try {
     response = await fetch(`${API_URL}/api/photo/classify`, { method: 'POST', headers, body: blob });
   } catch {
-    throw new Error('Could not reach the TurfSage SI backend. Make sure it is running.');
+    throw new Error('Could not reach the FieldSage SI backend. Make sure it is running.');
   }
   const data = await response.json().catch(() => null);
   if (!response.ok) {

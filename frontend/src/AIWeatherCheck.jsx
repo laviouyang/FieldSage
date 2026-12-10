@@ -15,6 +15,7 @@ import { useEffect, useRef, useState } from 'react';
 import { weatherCheck } from './api.js';
 // Stage 12 (2026-12-06): the AI's "likely range" next to every forecast number + chart band.
 import { bandPoints, likelyText } from './rangeText.js';
+import { RiskPill } from './RiskPill.jsx'; // Version 2.0 redesign: icon + word badge
 
 const today = () => new Date().toLocaleDateString('en-CA');
 const signed = (x) => `${x > 0 ? '+' : ''}${x.toFixed(3)}`;
@@ -30,7 +31,7 @@ function CloudyEstimate({ estimate }) {
       </p>
       {estimate.status === 'ok' ? (
         <p>
-          AI-estimated NDVI on {estimate.estimate_date}:{' '}
+          SI-estimated NDVI on {estimate.estimate_date}:{' '}
           <strong>{estimate.estimated_ndvi.toFixed(3)} ± {estimate.typical_error.toFixed(2)}</strong>
           {likelyText(estimate.estimated_range) && <> ({likelyText(estimate.estimated_range)})</>}
           <br />
@@ -63,7 +64,7 @@ function Chart({ images, expected, estimate }) {
   const y = (v) => H - 18 - ((v - v0) / (v1 - v0)) * (H - 28);
   return (
     <figure className="ai-chart">
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="NDVI of clear images and the AI's expected values">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="NDVI of clear images and the SI model's expected values">
         <line x1={pad} y1={H - 18} x2={W - 8} y2={H - 18} className="axis" />
         <text x={2} y={y(v1) + 4} className="tick">{v1.toFixed(2)}</text>
         <text x={2} y={y(v0) + 4} className="tick">{v0.toFixed(2)}</text>
@@ -84,8 +85,8 @@ function Chart({ images, expected, estimate }) {
         )}
       </svg>
       <figcaption className="muted">
-        Dots: measured NDVI on clear days. Dashed: what the AI expected from an image 7–20 days
-        earlier.{bandPoints(expected, x, y) && ' Shaded: the likely range around what the AI expected.'}{estimate?.status === 'ok' && ' Hollow circle: AI estimate (not a measurement) ± typical error.'}
+        Dots: measured NDVI on clear days. Dashed: what the SI model expected from an image 7–20 days
+        earlier.{bandPoints(expected, x, y) && ' Shaded: the likely range around what the SI model expected.'}{estimate?.status === 'ok' && ' Hollow circle: SI estimate (not a measurement) ± typical error.'}
       </figcaption>
     </figure>
   );
@@ -128,8 +129,8 @@ export default function AIWeatherCheck({ geometry, exclude, defaultAsOf }) {
   const risk = answer?.risk_next_week;
   return (
     <div className="ai-weather-check">
-      <h3>AI Weather Check</h3>
-      <p className="next-step"><strong>AI estimate based on satellite + weather history. Confirm in person.</strong></p>
+      <h3>SI Weather Check</h3>
+      <p className="next-step"><strong>SI estimate based on satellite + weather history. Confirm in person.</strong></p>
       <div className="dates">
         <label>
           Check As Of
@@ -140,7 +141,7 @@ export default function AIWeatherCheck({ geometry, exclude, defaultAsOf }) {
         {busy ? 'Checking…' : 'Check'}
       </button>
       {busy && <p className="muted">Downloading real satellite + weather history…</p>}
-      {error && <p className="problems-box">AI Weather Check failed: {error} (the analysis above is unaffected)</p>}
+      {error && <p className="problems-box">SI Weather Check failed: {error} (the analysis above is unaffected)</p>}
 
       {answer && answer.status !== 'ok' && (
         <>
@@ -154,7 +155,7 @@ export default function AIWeatherCheck({ geometry, exclude, defaultAsOf }) {
             <p>
               Latest clear image: <strong>{answer.last_image_date}</strong>, NDVI {answer.actual_ndvi.toFixed(3)}
               {check.status === 'ok' && (
-                <> (AI expected {check.expected_ndvi.toFixed(3)}
+                <> (SI expected {check.expected_ndvi.toFixed(3)}
                   {likelyText(check.expected_range) && <>, {likelyText(check.expected_range)}</>}; the image is{' '}
                   {signed(check.difference)} from expected)</>
               )}
@@ -164,8 +165,8 @@ export default function AIWeatherCheck({ geometry, exclude, defaultAsOf }) {
           <CloudyEstimate estimate={answer.cloudy_estimate} />
           <Chart images={answer.recent_images} expected={answer.expected_series} estimate={answer.cloudy_estimate} />
           <p>
-            Next-week risk (to {risk.target_date}): <strong>{risk.level}</strong>
-            {risk.predicted_change !== undefined && <> — AI expects {signed(risk.predicted_change)} NDVI</>}
+            Next-week risk (to {risk.target_date}): <RiskPill level={risk.level} />
+            {risk.predicted_change !== undefined && <> — SI expects {signed(risk.predicted_change)} NDVI</>}
             {risk.predicted_ndvi !== undefined && likelyText(risk.predicted_range) && (
               <> (NDVI {risk.predicted_ndvi.toFixed(2)}, {likelyText(risk.predicted_range)})</>
             )}
@@ -178,9 +179,9 @@ export default function AIWeatherCheck({ geometry, exclude, defaultAsOf }) {
             </span>
           </p>
           {answer.geometry_note && <p className="muted">{answer.geometry_note}</p>}
-          {answer.range_info && <p className="range-note"><strong>How sure is the AI?</strong> {answer.range_info.sentence}</p>}
+          {answer.range_info && <p className="range-note"><strong>How sure is the SI model?</strong> {answer.range_info.sentence}</p>}
           <p className="muted">
-            Risk: High = expected drop at least 2× the AI&apos;s typical error, Medium = at least 1×
+            Risk: High = expected drop at least 2× the SI model&apos;s typical error, Medium = at least 1×
             (project choices). A prioritization signal, not a diagnosis or watering advice.{' '}
             {answer.accuracy_note}
           </p>

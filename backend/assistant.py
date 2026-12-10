@@ -66,14 +66,14 @@ MAX_PHOTO_PIXELS = 50_000_000          # refuses absurd "image bombs"
 PHOTO_SIDE = 1024                      # the photo Gemini sees is at most 1024 px wide/high
 PHOTO_FORMATS = {"JPEG", "PNG", "WEBP"}
 
-UI_LABEL = "AI-generated explanation based on TurfSage SI data. Confirm in person."
-NOT_SET_UP = ("Ask TurfSage SI is not available right now: the server has no working Gemini key. "
-              "Everything else in TurfSage SI still works.")
-BLOCKED = ("Sorry, the AI's answer did not pass TurfSage SI's safety checks (numbers must come "
-           "from TurfSage SI data; no watering advice or causes), so it is not shown. "
+UI_LABEL = "AI-generated explanation based on FieldSage SI data. Confirm in person."
+NOT_SET_UP = ("Ask FieldSage SI is not available right now: the server has no working Gemini key. "
+              "Everything else in FieldSage SI still works.")
+BLOCKED = ("Sorry, the SI agent's answer did not pass FieldSage SI's safety checks (numbers must come "
+           "from FieldSage SI data; no watering advice or causes), so it is not shown. "
            "Try asking more simply, or use the panels above.")
 
-SYSTEM_PROMPT = """You are "TurfSage SI", the assistant inside the TurfSage SI app, a student-built
+SYSTEM_PROMPT = """You are "FieldSage SI", the assistant inside the FieldSage SI app, a student-built
 app that uses Sentinel-2 satellite images and weather to suggest which grass sports fields may
 warrant an in-person inspection.
 
@@ -82,7 +82,7 @@ Rules (always follow them):
    from a tool result. Never calculate, add, subtract, average, convert or round numbers yourself.
    Write dates as YYYY-MM-DD. A fraction (0 to 1) may be written as a percentage (0.25 = 25%).
 2. Label every number as one of: "observation" (measured from a satellite image; always give the
-   image date), "AI estimate" (what the model expected, or a cloudy-day estimate; not a
+   image date), "SI estimate" (what the model expected, or a cloudy-day estimate; not a
    measurement), "forecast" (next-week risk, uses forecast weather) or "scenario".
 3. When you use an observation, also mention its data quality (clear fraction / cloud cover / warnings).
 4. If a tool returns an error, insufficient evidence, off-season, or missing data, say
@@ -91,16 +91,16 @@ Rules (always follow them):
    less. Never diagnose disease, pests or drought, and never claim to know the cause of a change.
    You may suggest things to look at in person (for example sprinkler coverage, dry or discolored
    patches, worn areas), as things to check, not as causes.
-6. TurfSage SI gives a prioritization signal, not a diagnosis. End with a short reminder to
+6. FieldSage SI gives a prioritization signal, not a diagnosis. End with a short reminder to
    confirm in person.
 7. You can only see the user's own saved fields ("field-1", "field-2", ...) and the field on
    screen ("screen"). Call fields by these ids. If the user is not logged in, only "screen" exists.
 8. NDVI (greenness) uses 10 m pixels; NDMI (moisture) uses 20 m pixels, so never imply finer
    detail. Thresholds and rules in the app are project choices, not published standards.
 9. Keep answers short (about 150 words or less), in plain language for a non-expert.
-10. If the question is not about the user's fields or TurfSage SI, say you can only help with those.
+10. If the question is not about the user's fields or FieldSage SI, say you can only help with those.
 11. Photos: you can NOT see photos. If the context says a photo is attached, call classify_photo to
-   get TurfSage SI's photo classifier result (a percentage for each category, the top category, and
+   get FieldSage SI's photo classifier result (a percentage for each category, the top category, and
    whether it is "Uncertain"). Explain it ONLY with this wording: "The photo looks most like <category>
    (<percent>%). Preliminary AI result - it can be wrong. Confirm with a turf expert before treating." If it is Uncertain, say the photo check is
    uncertain, to inspect in person, and that it is a preliminary AI result to confirm with a turf
@@ -111,12 +111,12 @@ Rules (always follow them):
    NDVI"), but the photo is not a measurement and you cannot know when or where it was taken. Never
    estimate NDVI or any other number from a photo.
 12. If a tool result has "grass_region", mention the field's region (number and name) once, and say
-   whether TurfSage SI is validated there. If it is not validated, say the baseline, color cutoff
+   whether FieldSage SI is validated there. If it is not validated, say the baseline, color cutoff
    and AI model were made from Denver-area fields, so those results may not be accurate there.
-13. Ranges: when a tool result gives a "likely range" [low, high] next to an AI estimate or forecast,
+13. Ranges: when a tool result gives a "likely range" [low, high] next to an SI estimate or forecast,
    say the range with the number (for example "expected 0.69, likely 0.63 to 0.75"), copied exactly
    from the tool. You may say how often the real value landed in the range ONLY with the measured
-   numbers in "likely_range_meaning". A range is still an AI estimate, never a measurement."""
+   numbers in "likely_range_meaning". A range is still an SI estimate, never a measurement."""
 
 
 class AssistantError(Exception):
@@ -149,7 +149,7 @@ class RateLimiter:
         if self.day != today:
             self.day, self.day_count = today, 0
         if self.day_count >= self.per_day:
-            raise AssistantError("Ask TurfSage SI has reached its daily limit. Please try again tomorrow.")
+            raise AssistantError("Ask FieldSage SI has reached its daily limit. Please try again tomorrow.")
         times.append(now)
         self.day_count += 1
 
@@ -280,7 +280,7 @@ def saved_facts(item):
     if s.get("status") == "not_analyzed":  # Version 2: saved with "Save" only, no measurement
         return {"kind": "saved outline only", "status": "not_analyzed",
                 "explanation": "This field was saved without an analysis, so there are no saved measurements. "
-                        "Use the satellite history or the AI weather check for numbers."}
+                        "Use the satellite history or the SI weather check for numbers."}
     facts = {
         "kind": "observation",
         "image_date": item["observation_date"],
@@ -366,8 +366,8 @@ def check_facts(check):
                               "ndvi": check.get("actual_ndvi"),
                               "clear_fraction": check.get("latest_clear_fraction"),
                               "weather_last_14_days": check.get("weather_last_14_days")}
-        out["ai_estimate"] = {"kind": "AI estimate (not a measurement)", "status": c.get("status"),
-                              "what": "NDVI the AI expected on the observation's image date, predicted "
+        out["ai_estimate"] = {"kind": "SI estimate (not a measurement)", "status": c.get("status"),
+                              "what": "NDVI the SI model expected on the observation's image date, predicted "
                                       "from the earlier image + real weather",
                               "expected_for_image_date": check.get("last_image_date"),
                               "predicted_from_image_date": check.get("previous_image_date"),
@@ -387,7 +387,7 @@ def check_facts(check):
                                         "least 1x (project choices)."}
     cloudy = check.get("cloudy_estimate")
     if cloudy:
-        out["cloudy_day_estimate"] = {"kind": "AI estimate, not a measurement", **{
+        out["cloudy_day_estimate"] = {"kind": "SI estimate, not a measurement", **{
             k: cloudy.get(k) for k in ("status", "estimate_date", "estimated_ndvi", "estimated_range",
                                        "typical_error",
                                        "last_clear_date", "last_clear_ndvi", "days_without_clear_image",
@@ -396,7 +396,7 @@ def check_facts(check):
     info = check.get("range_info")
     if info:
         out["likely_range_meaning"] = {
-            "what": "each [low, high] 'likely range' is the AI estimate plus or minus the band",
+            "what": "each [low, high] 'likely range' is the SI estimate plus or minus the band",
             "band_half_width": info["half_width"], "aims_for": info["level"],
             "measured_coverage_2025": info["coverage_2025"],
             "measured_coverage_unseen_fields": info["coverage_unseen_fields"],
@@ -444,7 +444,7 @@ def tool_classify_photo(ctx, args):
     if not ctx.photo_result:
         raise ToolDataError("No photo is attached to this question.")
     r = ctx.photo_result
-    return {"kind": "photo check (AI)", "label": r["label"],
+    return {"kind": "photo check (SI)", "label": r["label"],
             "categories_percent": {c["name"]: c["percent"] for c in r["classes"]},
             "top_category": r["top_class"]["name"], "top_percent": r["top_class"]["percent"],
             "uncertain": r["uncertain"], "answer": r["answer"],
@@ -467,12 +467,12 @@ TOOLS = {
                             "Latest satellite analysis of a field: image date, data quality, NDVI/NDMI, "
                             "and whether it may warrant inspection (and why).", FIELD_PARAM),
     "get_expected_vs_observed": (tool_get_expected_vs_observed,
-                                 "AI weather check: observed NDVI vs what the AI expected from weather, "
-                                 "next-week risk forecast, and a cloudy-day AI estimate.", FIELD_PARAM),
+                                 "SI weather check: observed NDVI vs what the SI model expected from weather, "
+                                 "next-week risk forecast, and a cloudy-day SI estimate.", FIELD_PARAM),
     "get_ranking": (tool_get_ranking, "Rank the user's saved fields: which to inspect first "
                                       "(logged-in users only).", None),
     "classify_photo": (tool_classify_photo,
-                       "TurfSage SI's photo classifier result for the photo attached to this question: "
+                       "FieldSage SI's photo classifier result for the photo attached to this question: "
                        "which category it looks most like (a preliminary AI result), with a percentage for each.",
                        PHOTO_PARAM),
     "get_field_history": (tool_get_field_history,
@@ -631,7 +631,7 @@ def rule_problems(answer, sources):
     if DISEASE_RE.search(answer):
         problems.append("it suggests a disease, pest or stress diagnosis")
     if SPECIFIC_NAME_RE.search(answer):  # added 2026-11-26
-        problems.append("it names a specific disease or pest (only TurfSage SI's photo categories are allowed)")
+        problems.append("it names a specific disease or pest (only FieldSage SI's photo categories are allowed)")
     return problems
 
 
@@ -698,7 +698,7 @@ def agent_loop(contents, ctx, call, used):
                 reply["id"] = fc["id"]
             replies.append({"functionResponse": reply})
         contents.append({"role": "user", "parts": replies})
-    raise AssistantError("The AI needed too many steps for this question. Try asking more simply.")
+    raise AssistantError("The SI agent needed too many steps for this question. Try asking more simply.")
 
 
 def ask(question, ctx, call=None, photo=None):
@@ -717,7 +717,7 @@ def ask(question, ctx, call=None, photo=None):
 
     who = "logged in" if ctx.logged_in else "not logged in"
     screen = "a field is drawn on the map ('screen')" if ctx.screen else "no field is drawn on the map"
-    attached = ("; the user attached a photo: you cannot see it, call classify_photo for TurfSage SI's "
+    attached = ("; the user attached a photo: you cannot see it, call classify_photo for FieldSage SI's "
                 "photo check result (see rule 11)") if photo else ""
     picked = f"; the user picked ONE field ('{ctx.focus}'): answer only about that field" if ctx.focus else ""
     if ctx.grass_region:  # added 2026-11-25 (rule 12)
@@ -732,7 +732,7 @@ def ask(question, ctx, call=None, photo=None):
     problems = (rule_problems(answer, sources) + photo_problems(answer, used)) if answer else ["the answer was empty"]
     if problems:  # one chance to fix it
         contents.append({"role": "user", "parts": [{"text":
-            "Your answer broke TurfSage SI's rules: " + "; ".join(problems) + ". Rewrite it. Use only "
+            "Your answer broke FieldSage SI's rules: " + "; ".join(problems) + ". Rewrite it. Use only "
             "numbers and dates copied from tool results (call tools again if needed); if the data is "
             "missing, say 'not enough data'. No watering advice, no causes, no disease names. For a "
             "photo: 'looks most like <category> (<percent>%). Preliminary AI result - it can be wrong. Confirm with a turf expert before treating.'."}]})

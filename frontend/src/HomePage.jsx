@@ -78,26 +78,41 @@ const FEATURES = [
   { icon: 'satellite', title: 'Satellite Analysis', text: 'Greenness (NDVI), leaf moisture (NDMI) and true-color maps from the least-cloudy Sentinel-2 image, with honest data quality.' },
   { icon: 'target', title: 'Inspection Map', text: 'Highlights the spots that may warrant a closer look, with a checklist of what to check when you visit.' },
   { icon: 'list', title: 'My Fields', text: 'Save a field’s outline under a name and open it again any time, with or without analyzing it.' },
-  { icon: 'chart', title: 'AI Weather Check', text: 'Compares the newest clear image with what the Weather AI expected from recent weather, and avoids cloudy days.' },
-  { icon: 'shield', title: 'AI Priority Ranking', text: 'Ranks your saved fields so the one that most needs a visit comes first.' },
-  { icon: 'sliders', title: 'What-If Simulator', text: 'Set dry days, rain and daily high temperature for the 2 weeks after the latest clear image, and the Weather AI estimates the field’s greenness. A scenario, not a forecast: only weather that has really happened in that month is allowed.' },
-  { icon: 'camera', title: 'Photo AI Diagnosis', text: 'Upload or take a photo of a problem patch. It shows which of 6 categories it looks most like, or says “Uncertain”.' },
-  { icon: 'chat', title: 'Ask TurfSage SI', text: 'Plain-language answers built only from your field’s real data and Photo AI check, with dates.' },
+  { icon: 'chart', title: 'SI Weather Check', text: 'Compares the newest clear image with what the Weather SI expected from recent weather, and avoids cloudy days.' },
+  { icon: 'shield', title: 'SI Priority Ranking', text: 'Ranks your saved fields so the one that most needs a visit comes first.' },
+  { icon: 'sliders', title: 'What-If Simulator', text: 'Set dry days, rain and daily high temperature for the 2 weeks after the latest clear image, and the Weather SI estimates the field’s greenness. A scenario, not a forecast: only weather that has really happened in that month is allowed.' },
+  { icon: 'camera', title: 'Photo SI Diagnosis', text: 'Upload or take a photo of a problem patch. It shows which of 6 categories it looks most like, or says “Uncertain”.' },
+  { icon: 'chat', title: 'Ask FieldSage SI', text: 'Plain-language answers built only from your field’s real data and Photo SI check, with dates.' },
+];
+
+// Version 2.0 redesign (2026-12-09): the 4 main tools, shown right under the hero.
+const MAIN_TOOLS = [
+  { icon: 'target', title: 'Inspection', text: 'Outline a field and get the least-cloudy Sentinel-2 image: greenness, moisture and a map of the spots that may warrant a closer look.' },
+  { icon: 'chart', title: 'SI Weather Check', text: 'Compares the newest clear image with what the SI model expected from recent weather, with a likely range and next-week risk.' },
+  { icon: 'sliders', title: 'What-If Simulator', text: 'Try dry days, rain and heat for the next 2 weeks and see the estimated greenness. A scenario, not a forecast.' },
+  { icon: 'camera', title: 'SI Diagnosis + Ask FieldSage SI', text: 'Check a photo of a problem patch (preliminary, never saved), then ask questions answered from your field’s real data.' },
+];
+
+// Version 2.0 redesign: "How it works" in 3 steps (the full version is on /how-it-works).
+const THREE_STEPS = [
+  { icon: 'satellite', title: 'Satellite Image', text: 'The least-cloudy free Sentinel-2 image of your field, with clouds and shadows removed.' },
+  { icon: 'chart', title: 'SI Analysis', text: 'Greenness, moisture and color checks, compared with what the SI model expected from recent weather.' },
+  { icon: 'list', title: 'Clear Report', text: 'Where to look first, how sure the SI is, and the image date. A person always makes the final call.' },
 ];
 
 // "What's New in Version 2.0" (2026-12-06). All three parts are built (docs/STATUS.md). Only list
 // what is really built.
 const WHATS_NEW = [
   // Numbers from ml/results_ranges.md (docs/STAGE_12_RANGES.md).
-  { icon: 'chart', title: 'Prediction Ranges', text: 'Every AI forecast now shows how sure it is: “expected 0.69, likely 0.60–0.78”. In tests on data the AI never saw, the real value landed inside the range 82% of the time on 2025 images and 81% on fields it never saw.' },
+  { icon: 'chart', title: 'Prediction Ranges', text: 'Every SI forecast now shows how sure it is: “expected 0.69, likely 0.60–0.78”. In tests on data the SI model never saw, the real value landed inside the range 82% of the time on 2025 images and 81% on fields it never saw.' },
   { icon: 'shield', title: 'Safety & Privacy Controls', text: 'Download all your data as one file, or delete your account for good, from the account menu. Photos are checked and then discarded, never saved. The About page lists exactly what is stored.' },
-  { icon: 'eye', title: 'New Name and Design', text: 'SpectralTurf AI is now TurfSage SI, with a new logo and a cleaner blue-and-green look. The map and chart colors for the data did not change.' },
+  { icon: 'eye', title: 'New Name and Design', text: 'SpectralTurf AI is now FieldSage SI, with a new logo and a new dashboard look: a sidebar, a bigger map with the results beside it, and big number cards. The map and chart colors for the data did not change.' },
 ];
 
 const PRINCIPLES = [
-  { icon: 'ruler', title: 'Shows Its Uncertainty', text: 'Every AI estimate comes with its typical error and the date of the image it is based on.' },
+  { icon: 'ruler', title: 'Shows Its Uncertainty', text: 'Every SI estimate comes with its typical error and the date of the image it is based on.' },
   { icon: 'eye', title: 'Never Guesses', text: 'With too few clear pixels it says “Insufficient evidence” instead of making up a number.' },
-  { icon: 'people', title: 'Turf Experts Decide', text: 'It points to where to look. Photo AI results are preliminary, for a turf expert to confirm, and it never tells anyone how much to water.' },
+  { icon: 'people', title: 'Turf Experts Decide', text: 'It points to where to look. Photo SI results are preliminary, for a turf expert to confirm, and it never tells anyone how much to water.' },
 ];
 
 export default function HomePage() {
@@ -110,30 +125,50 @@ export default function HomePage() {
       <a href="#main" className="skip-link">Skip to content</a>
       <SiteNav />
       <main id="main">
-        {/* ---- Hero ---- */}
+        {/* ---- Hero (Version 2.0 redesign, 2026-12-09): big tagline, one sentence, one button ---- */}
         <section className="hero">
           <div className="container hero-grid">
             <div className="hero-copy">
-              <p className="eyebrow">For Turf Teams · Satellite + AI Analysis</p>
-              <h1>Find Turf Damage Early, Learn Its Likely Cause and Fix It Sooner</h1>
-              <p className="hero-tagline">{TAGLINE}</p>
-              <p className="lead">
-                TurfSage SI reads free Sentinel-2 satellite images and recent weather, with an AI
-                tested on local Denver-area fields, to show which parts of a park or sports field may
-                warrant a closer look. Turf teams walk to the right spots first, then use the Photo AI
-                on a problem patch to see what is most likely causing the bad grass. The AI agent lets
-                you explore even more: ask which field needs a visit first, how a field has changed, or
-                what a dry or hot spell might do.
+              <p className="eyebrow">For Turf Teams · Satellite + SI Analysis</p>
+              <h1 className="hero-title">{TAGLINE}</h1>
+              <p className="hero-sentence">
+                Find turf damage early, learn its likely cause and fix it sooner, with free satellite
+                images, weather and photo checks that show which parts of a park or sports field may
+                warrant a closer look.
               </p>
               <div className="hero-actions">
                 <Link to="/login" className="btn btn-primary btn-lg">
-                  Get Started <Icon name="arrowRight" size={18} />
+                  Start an Inspection <Icon name="arrowRight" size={18} />
                 </Link>
                 <Link to="/how-it-works" className="btn btn-secondary btn-lg">See How It Works</Link>
               </div>
               <p className="hero-note">Free to Try · Validated in the Denver Area · No Account Needed to Analyze</p>
             </div>
             <LivePreview />
+          </div>
+        </section>
+
+        {/* ---- The 4 main tools (Version 2.0 redesign) ---- */}
+        <section id="tools" className="section section-tools" aria-labelledby="tools-title">
+          <div className="container">
+            <h2 id="tools-title" className="section-title">Four Tools, One Field</h2>
+            <p className="lead-sm">
+              FieldSage SI reads free Sentinel-2 satellite images and recent weather, with an SI model
+              tested on local Denver-area fields, to show which parts of a park or sports field may
+              warrant a closer look. Turf teams walk to the right spots first, then use the Photo SI
+              on a problem patch to see what is most likely causing the bad grass. The SI agent lets
+              you explore even more: ask which field needs a visit first, how a field has changed, or
+              what a dry or hot spell might do.
+            </p>
+            <div className="tool-grid">
+              {MAIN_TOOLS.map((t) => (
+                <div className="feature-card tool-card" key={t.title}>
+                  <span className="feature-icon"><Icon name={t.icon} size={24} /></span>
+                  <h3>{t.title}</h3>
+                  <p>{t.text}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -151,6 +186,26 @@ export default function HomePage() {
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* ---- How it works in 3 steps (Version 2.0 redesign) ---- */}
+        <section id="steps" className="section section-steps" aria-labelledby="steps-title">
+          <div className="container">
+            <h2 id="steps-title" className="section-title">How It Works</h2>
+            <ol className="step-strip">
+              {THREE_STEPS.map((st, i) => (
+                <li key={st.title} className="step-strip-item">
+                  <span className="step-strip-icon"><Icon name={st.icon} size={22} /></span>
+                  <div>
+                    <p className="step-strip-num">Step {i + 1}</p>
+                    <h3>{st.title}</h3>
+                    <p>{st.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <p><Link to="/how-it-works">The full method, step by step <Icon name="arrowRight" size={16} /></Link></p>
           </div>
         </section>
 
@@ -179,7 +234,7 @@ export default function HomePage() {
             <p className="lead-sm">
               Different parts of the country grow different grasses and have different climates and
               environments. Click a region to see its
-              common grasses and whether TurfSage SI is validated there yet.
+              common grasses and whether FieldSage SI is validated there yet.
             </p>
             <RegionMap />
           </div>
@@ -209,7 +264,7 @@ export default function HomePage() {
               <p className="eyebrow">Built to Be Trustworthy</p>
               <h2 id="trust-title" className="section-title">Tested on a Year and on Fields It Never Saw</h2>
               <p className="lead-sm">
-                The Weather AI predicts a field&apos;s greenness (NDVI) 7–20 days ahead. We compared its average
+                The Weather SI predicts a field&apos;s greenness (NDVI) 7–20 days ahead. We compared its average
                 error with a simple rule any grounds crew could use: &ldquo;it will look the same as last time.&rdquo;
                 Lower is better.
               </p>
@@ -218,7 +273,7 @@ export default function HomePage() {
                   <p className="result-label">Unseen Year (2025)</p>
                   <p className="result-big">16% <span>Lower Error</span></p>
                   <dl className="result-rows">
-                    <div><dt>AI Model</dt><dd>0.058 NDVI</dd></div>
+                    <div><dt>SI Model</dt><dd>0.058 NDVI</dd></div>
                     <div><dt>“Same as Last Time”</dt><dd>0.069</dd></div>
                     <div><dt>Seasonal Average</dt><dd>0.086</dd></div>
                   </dl>
@@ -227,7 +282,7 @@ export default function HomePage() {
                   <p className="result-label">Unseen Fields</p>
                   <p className="result-big">14% <span>Lower Error</span></p>
                   <dl className="result-rows">
-                    <div><dt>AI Model</dt><dd>0.060 NDVI</dd></div>
+                    <div><dt>SI Model</dt><dd>0.060 NDVI</dd></div>
                     <div><dt>“Same as Last Time”</dt><dd>0.069</dd></div>
                     <div><dt>Seasonal Average</dt><dd>0.076</dd></div>
                   </dl>
@@ -237,12 +292,12 @@ export default function HomePage() {
                 Mean absolute error, 22 Denver-area fields, 2019–2025 (ml/results_v3.md). Both
                 improvements are reliable: across 1,000 re-draws of the fields, the middle 95% of the
                 differences stayed above zero. Honest limits: on unseen
-                fields the Weather AI was <strong>not</strong> clearly better than averaging the last few
+                fields the Weather SI was <strong>not</strong> clearly better than averaging the last few
                 images, and the results are slightly optimistic because version 3 was designed after
                 earlier tests.
               </p>
               {/* Photo AI test results (added 2026-11-26): photo_classifier_v1.json, website (int8) model */}
-              <h3 className="trust-subtitle">Photo AI: Tested on 379 Photos It Never Saw</h3>
+              <h3 className="trust-subtitle">Photo SI: Tested on 379 Photos It Never Saw</h3>
               <div className="result-cards">
                 <div className="result-card">
                   <p className="result-label">Unseen Photos</p>
@@ -281,11 +336,11 @@ export default function HomePage() {
           <div className="container">
             <div className="cta-banner">
               <div>
-                <h2>Try TurfSage SI on Your Field</h2>
+                <h2>Try FieldSage SI on Your Field</h2>
                 <p>Outline a park or sports field and get a real satellite check, usually within a minute. Then check a photo of any problem spot.</p>
               </div>
               <Link to="/login" className="btn btn-gold btn-lg">
-                Get Started <Icon name="arrowRight" size={18} />
+                Start an Inspection <Icon name="arrowRight" size={18} />
               </Link>
             </div>
           </div>

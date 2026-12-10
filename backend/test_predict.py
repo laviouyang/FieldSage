@@ -204,7 +204,7 @@ scenario = {"dry_days": 7, "rain_mm": 10, "avg_high_c": 30}
 r = predict.what_if(field, [], date(2025, 7, 25), scenario)
 check("27. what-if predicts 14 days after the latest image, with a risk level and the label",
       r["status"] == "ok" and r["target_date"] == "2025-08-03" and r["risk_level"] == "Medium"
-      and r["label"] == "Scenario estimate from the AI model, not a forecast.")
+      and r["label"] == "Scenario estimate from the SI model, not a forecast.")
 fake_bundle["feature_ranges"] = {**wide, "tmax_7": [0, 25]}
 r = predict.what_if(field, [], date(2025, 7, 25), scenario)
 check("28. scenario outside the training range -> warning and NO number",
@@ -308,8 +308,8 @@ ndvi_rows[:] = [{"date": "2025-07-01", "ndvi_mean": 0.80, "ndvi_std": 0.05, "cle
                 {"date": "2025-07-10", "ndvi_mean": 0.78, "ndvi_std": 0.05, "clear_fraction": 1.0}]
 r = predict.weather_check(field, [], date(2025, 7, 19))  # last clear image 9 days ago
 est = r["cloudy_estimate"]
-check("46. no clear image for 7+ days -> AI estimate labeled 'AI estimate, not a measurement'",
-      est["label"] == "AI estimate, not a measurement" and est["status"] == "ok"
+check("46. no clear image for 7+ days -> SI estimate labeled 'SI estimate, not a measurement'",
+      est["label"] == "SI estimate, not a measurement" and est["status"] == "ok"
       and est["estimated_ndvi"] == 0.75 and est["estimate_date"] == "2025-07-19")
 check("47. the estimate shows the last clear image date and the typical error (±0.06)",
       est["last_clear_date"] == "2025-07-10" and est["days_without_clear_image"] == 9

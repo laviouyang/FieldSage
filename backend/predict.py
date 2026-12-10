@@ -76,7 +76,7 @@ DAILY_PU_BUDGET = 100          # Copernicus processing units this server may spe
 WHAT_IF_DAYS = 14              # what-if scenarios cover 14 days (the model saw gaps of 1-20 days)
 
 OFF_SEASON = "Off-season — grass may be dormant."
-LABEL = "AI estimate based on satellite + weather history. Confirm in person."
+LABEL = "SI estimate based on satellite + weather history. Confirm in person."
 CREDITS = ["Weather data by Open-Meteo.com",
            "Satellite data: Copernicus Sentinel-2 (Copernicus Data Space Ecosystem)"]
 # Real results from ml/results_v3.md (evaluate_v3.py, 2026-11-07). Update if the model is retrained.
@@ -103,7 +103,7 @@ def load_model():
     if _bundle is None:
         path = MODEL_V3_FILE if MODEL_V3_FILE.exists() else MODEL_FILE
         if not path.exists():
-            raise PredictError("The AI model has not been trained yet (run: python ml/train_v3.py).")
+            raise PredictError("The SI model has not been trained yet (run: python ml/train_v3.py).")
         bundle = joblib.load(path)
         if any(name.startswith("own_") for name in bundle.get("used_features", [])):
             raise PredictError("This model needs the field's earlier years, which the app doesn't download.")
@@ -233,7 +233,7 @@ def field_geometry(geometry, exclusions):
         for i, h1 in enumerate(holes) for h2 in holes[i + 1:]
     )
     if holes and not ok:
-        return geometry, ("Excluded areas were NOT used for the AI check because some overlap "
+        return geometry, ("Excluded areas were NOT used for the SI check because some overlap "
                           "each other or reach outside the outline.")
     return {"type": "Polygon", "coordinates": [outline] + holes}, None
 
@@ -256,7 +256,7 @@ def field_geometry_multi(geometry, exclusions):
             break
         holes_of[home].append(hole)
     if holes and not ok:
-        return geometry, ("Excluded areas were NOT used for the AI check because some overlap "
+        return geometry, ("Excluded areas were NOT used for the SI check because some overlap "
                           "each other or reach outside the outline.")
     return {"type": "MultiPolygon",
             "coordinates": [[outline] + holes_of[i] for i, outline in enumerate(outlines)]}, None
@@ -301,7 +301,7 @@ def fetch_ndvi(geometry, start, end):
     else:
         spent, _ = pu_spent_today()
         if spent.get(date.today().isoformat(), 0.0) >= DAILY_PU_BUDGET:
-            raise PredictError(f"Today's Copernicus budget for the AI check ({DAILY_PU_BUDGET} "
+            raise PredictError(f"Today's Copernicus budget for the SI check ({DAILY_PU_BUDGET} "
                                "processing units) is used up. Try again tomorrow.")
         resx, resy = ten_meters_in_degrees(centroid(geometry)[1])
         body = {
@@ -464,12 +464,12 @@ def weather_check(geometry, exclusions, as_of):
     if start_index is None:
         result["check"] = {"status": "insufficient_evidence",
                            "message": f"Not checked: no clear image {MIN_DAYS_AHEAD}-{MAX_DAYS_AHEAD} days before "
-                                      "the latest one (the AI predicts that far ahead)."}
+                                      "the latest one (the SI model predicts that far ahead)."}
     elif inputs is None:
         result["check"] = {"status": "insufficient_evidence", "message": "Weather data is missing for this period."}
     elif unusual:
         result["check"] = {"status": "outside_training", "outside": unusual,
-                           "message": "Not checked: these inputs are outside what the AI saw in "
+                           "message": "Not checked: these inputs are outside what the SI model saw in "
                                       f"training ({readable(unusual)})."}
     else:
         expected = predict_one(bundle, inputs)
@@ -498,7 +498,7 @@ def weather_check(geometry, exclusions, as_of):
         risk.update(level="Unknown", message="Weather (or the forecast) is missing for the next week.")
     elif unusual:
         risk.update(level="Unknown", outside=unusual,
-                    message=f"Unknown: outside what the AI saw in training ({readable(unusual)}).")
+                    message=f"Unknown: outside what the SI model saw in training ({readable(unusual)}).")
     else:
         predicted = predict_one(bundle, inputs)
         change = predicted - latest["ndvi_mean"]
@@ -517,7 +517,7 @@ def weather_check(geometry, exclusions, as_of):
 # ---------------------------------------------------------------------------
 
 CLOUDY_DAYS = 7  # no clear image for this many days -> show the AI estimate (project choice)
-CLOUDY_LABEL = "AI estimate, not a measurement"
+CLOUDY_LABEL = "SI estimate, not a measurement"
 
 
 def cloudy_estimate(bundle, clear, weather, as_of):
@@ -537,11 +537,11 @@ def cloudy_estimate(bundle, clear, weather, as_of):
     inputs = inputs_from(bundle, clear, len(clear) - 1, as_of, weather)
     if inputs is None:
         return {**out, "status": "insufficient_evidence",
-                "message": "No AI estimate: weather data is missing for this period."}
+                "message": "No SI estimate: weather data is missing for this period."}
     unusual = outside_training(bundle, inputs)
     if unusual:
         return {**out, "status": "outside_training", "outside": unusual,
-                "message": f"No AI estimate: outside what the AI saw in training ({readable(unusual)}). "
+                "message": f"No SI estimate: outside what the SI model saw in training ({readable(unusual)}). "
                            f"It only predicts {MIN_DAYS_AHEAD}-{MAX_DAYS_AHEAD} days after a clear image."}
     estimate = predict_one(bundle, inputs)
     return {**out, "status": "ok", "estimated_ndvi": round(estimate, 3),
@@ -621,7 +621,7 @@ def rank_my_fields(saved, as_of, check=weather_check):
     base = {"as_of": as_of.isoformat(), "label": LABEL, "accuracy_note": ACCURACY_NOTE,
             "credits": CREDITS,
             "rule": "Ranked by: 1) weather does NOT explain the latest image, 2) next-week risk, "
-                    "3) how far the field is below what the AI expected. A project choice."}
+                    "3) how far the field is below what the SI model expected. A project choice."}
     fields = distinct_saved_fields(saved)
     if not fields:
         return {**base, "status": "no_fields", "fields": [],
@@ -657,13 +657,13 @@ def rank_my_fields(saved, as_of, check=weather_check):
 # Water demand (ET0) isn't a slider: it is estimated from the high temperature with a straight
 # line fitted to the real April-October weather of the 25 training fields (2019-2025).
 
-WHAT_IF_LABEL = "Scenario estimate from the AI model, not a forecast."
+WHAT_IF_LABEL = "Scenario estimate from the SI model, not a forecast."
 # Version 3 (2026-11-07): weather is compared with the normal for the time of year, so a
 # scenario much cooler or hotter than any 2019-2025 spell gets NO number. Real behavior seen in
 # the re-test: more dry days -> a somewhat bigger drop; a spell about 6 °C cooler than normal
 # shows a bigger drop, learned from only ~5 cool spells (198 training rows, e.g. April 2021,
 # June 2023) whose fields did fade. That is a pattern, not proof that cool weather harms grass.
-PATTERN_NOTE = ("The AI learned patterns from past fields, not causes. Weather is compared with "
+PATTERN_NOTE = ("The SI model learned patterns from past fields, not causes. Weather is compared with "
                 "what is normal for that time of year; scenarios far outside past weather get no "
                 "number. A spell about 6 °C cooler than normal shows a drop because the few cool "
                 "spells in 2019-2025 came with fading grass, which may not be the cause. Most "
@@ -786,7 +786,7 @@ def what_if(geometry, exclusions, as_of, scenario):
         return {**base, "status": "outside_training", "outside": ["avg_high_c"],
                 "message": f"No estimate: in {MONTH_NAMES[as_of.month - 1]}, 14-day average highs in "
                            f"2019-2025 were {allowed[0]}-{allowed[1]} °C. {scenario['avg_high_c']:g} °C "
-                           "never happened then, so the AI can't be trusted there."}
+                           "never happened then, so the SI model can't be trusted there."}
     bundle = load_model()
     snap = field_snapshot(geometry, exclusions, as_of)
     if not snap["clear"]:
@@ -802,12 +802,12 @@ def what_if(geometry, exclusions, as_of, scenario):
               "target_date": target.isoformat(), "geometry_note": snap["geometry_note"]}
     if inputs is None:
         return {**result, "status": "insufficient_evidence",
-                "message": "Real weather before the latest image is missing, so the AI can't run."}
+                "message": "Real weather before the latest image is missing, so the SI model can't run."}
     unusual = outside_training(bundle, inputs)
     if unusual:
         return {**result, "status": "outside_training", "outside": unusual,
-                "message": "No estimate: this scenario is outside what the AI saw in training "
-                           f"({readable(unusual)}). The AI can't be trusted there."}
+                "message": "No estimate: this scenario is outside what the SI model saw in training "
+                           f"({readable(unusual)}). The SI model can't be trusted there."}
     predicted = predict_one(bundle, inputs)
     change = predicted - latest["ndvi_mean"]
     slope, intercept, r2 = et0_from_temperature()

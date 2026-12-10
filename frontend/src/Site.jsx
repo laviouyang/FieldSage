@@ -17,12 +17,12 @@ import SourcesPage from './SourcesPage.jsx';
 import { SiteFooter, SiteNav } from './SiteChrome.jsx';
 
 const TITLES = {
-  '/': 'TurfSage SI: See turf problems before they spread',
-  '/app': 'TurfSage SI app',
-  '/about': 'About TurfSage SI',
-  '/how-it-works': 'How TurfSage SI works',
-  '/sources': 'Sources · TurfSage SI',
-  '/login': 'Log in · TurfSage SI',
+  '/': 'FieldSage SI: See field problems before they spread',
+  '/app': 'FieldSage SI app',
+  '/about': 'About FieldSage SI',
+  '/how-it-works': 'How FieldSage SI works',
+  '/sources': 'Sources · FieldSage SI',
+  '/login': 'Log in · FieldSage SI',
 };
 
 function NotFound() {
@@ -43,7 +43,7 @@ export default function Site() {
   const { path } = useLocation();
 
   useEffect(() => {
-    document.title = TITLES[path] ?? 'Page not found · TurfSage SI';
+    document.title = TITLES[path] ?? 'Page not found · FieldSage SI';
   }, [path]);
 
   if (path === '/') return <HomePage />;

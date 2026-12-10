@@ -37,7 +37,7 @@ export default function SourcesPage() {
             <p className="eyebrow">Sources</p>
             <h1>Where the Data, Methods and Numbers Come From</h1>
             <p className="lead">
-              Everything TurfSage SI shows comes from these sources. Cutoffs that are not from a
+              Everything FieldSage SI shows comes from these sources. Cutoffs that are not from a
               source are marked as this project&apos;s own choices.
             </p>
           </div>
@@ -92,7 +92,7 @@ export default function SourcesPage() {
                 </li>
                 <li className="callout">
                   The inspection cutoffs (NGRDI 0.15, NDVI 0.5, NDMI 0.0, 0.20 below the median, 5% / 50%,
-                  20 clear pixels) and the Photo AI&apos;s 75% &ldquo;Uncertain&rdquo; line are{' '}
+                  20 clear pixels) and the Photo SI&apos;s 75% &ldquo;Uncertain&rdquo; line are{' '}
                   <strong>this project&apos;s choices</strong>, made from real data, not published standards.
                 </li>
               </ul>
@@ -122,19 +122,19 @@ export default function SourcesPage() {
               <h2>AI Models</h2>
               <ul>
                 <li>
-                  <strong>Weather AI:</strong> our own gradient-boosting model, trained with{' '}
+                  <strong>Weather SI:</strong> our own gradient-boosting model, trained with{' '}
                   <Ext href="https://scikit-learn.org/">scikit-learn</Ext> on Sentinel-2 NDVI of 22
                   Denver-area fields (outlines from OpenStreetMap) and Open-Meteo weather, 2019–2025.
                 </li>
                 <li>
-                  <strong>Photo AI:</strong> image features from{' '}
+                  <strong>Photo SI:</strong> image features from{' '}
                   <Ext href="https://github.com/openai/CLIP">CLIP ViT-B/32 by OpenAI</Ext> (MIT license),
                   run with <Ext href="https://onnxruntime.ai/">ONNX Runtime</Ext>; our own classifier on
                   top, trained on photos from public turf datasets and published extension and research
                   articles.
                 </li>
                 <li>
-                  <strong>AI Assistant:</strong> answers written by{' '}
+                  <strong>SI Assistant:</strong> answers written by{' '}
                   <Ext href="https://ai.google.dev/">Google Gemini</Ext>, only from the app&apos;s own tool results.
                 </li>
               </ul>
@@ -144,8 +144,8 @@ export default function SourcesPage() {
               <h2>Our Test Results</h2>
               <p>The numbers on the homepage come straight from these result files in the source code:</p>
               <ul>
-                <li><Ext href={repo('ml/results_v3.md')}>Weather AI Test Results (ml/results_v3.md)</Ext></li>
-                <li><Ext href={repo('ml_photo/results_onnx.md')}>Photo AI Test Results (ml_photo/results_onnx.md)</Ext></li>
+                <li><Ext href={repo('ml/results_v3.md')}>Weather SI Test Results (ml/results_v3.md)</Ext></li>
+                <li><Ext href={repo('ml_photo/results_onnx.md')}>Photo SI Test Results (ml_photo/results_onnx.md)</Ext></li>
               </ul>
             </section>
 
@@ -156,7 +156,7 @@ export default function SourcesPage() {
                 <Ext href="https://numpy.org/">NumPy</Ext>, <Ext href="https://react.dev/">React</Ext>,{' '}
                 <Ext href="https://leafletjs.com/">Leaflet</Ext> with Leaflet.draw, and{' '}
                 <Ext href="https://github.com/mfogel/polygon-clipping">polygon-clipping</Ext>. All of
-                TurfSage SI&apos;s own code is on <Ext href={GITHUB_URL}>GitHub</Ext>.
+                FieldSage SI&apos;s own code is on <Ext href={GITHUB_URL}>GitHub</Ext>.
               </p>
             </section>
           </article>

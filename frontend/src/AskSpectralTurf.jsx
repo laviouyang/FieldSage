@@ -25,11 +25,11 @@ const PRESETS = [
   'How reliable is this result?',
 ];
 const MAX_CHARS = 500; // the backend refuses longer questions
-const NOTE = 'AI-generated explanation based on TurfSage SI data. Confirm in person.';
+const NOTE = 'AI-generated explanation based on FieldSage SI data. Confirm in person.';
 const TOOL_NAMES = {
   get_my_fields: 'your fields',
   get_latest_analysis: 'latest analysis',
-  get_expected_vs_observed: 'AI weather check',
+  get_expected_vs_observed: 'SI weather check',
   get_ranking: 'My Fields ranking',
   get_field_history: 'field history',
 };
@@ -96,9 +96,9 @@ export default function AskSpectralTurf({ geometry, exclude, start, end, asOf, u
           <>Ask about {user ? 'your saved fields or ' : ''}the field on the map
           {user ? '' : ' (log in to ask about your saved fields)'}</>
         )}, as of {asOf}. Answers use only
-        TurfSage SI data; the AI never gives watering amounts or names a cause. Your question and
+        FieldSage SI data; the SI agent never gives watering amounts or names a cause. Your question and
         field data are sent to Google Gemini (no username, no field names, no map location).
-        A photo is NOT sent to Gemini: TurfSage SI&apos;s own Photo AI checks it on our server
+        A photo is NOT sent to Gemini: FieldSage SI&apos;s own Photo SI checks it on our server
         (hidden GPS data removed, never stored) and Gemini only gets that result. Please don&apos;t
         type personal information or send photos of people.
       </p>
@@ -137,12 +137,12 @@ export default function AskSpectralTurf({ geometry, exclude, start, end, asOf, u
             {m.error && <p className="problems-box">{m.error}</p>}
             {m.reply && (
               <div className={`inspect-card ${m.reply.status === 'ok' ? 'inspect-calm' : 'inspect-unknown'}`}>
-                <strong>TurfSage SI:</strong>
+                <strong>FieldSage SI:</strong>
                 <Answer text={m.reply.answer} />
                 <ReadAloud text={m.reply.answer} />
                 {m.reply.photo_used && (
                   <p className="muted">
-                    The photo was checked by TurfSage SI&apos;s Photo AI (&ldquo;looks most like&rdquo;):
+                    The photo was checked by FieldSage SI&apos;s Photo SI (&ldquo;looks most like&rdquo;):
                     preliminary AI result — it can be wrong; confirm with a turf expert before treating.
                     The photo is not a measurement; numbers
                     come from satellite data.

@@ -22,12 +22,12 @@ import accounts
 import limits
 
 WRONG_PASSWORD = "Wrong password. Your account was NOT deleted."
-EXPORT_FILE_NAME = "turfsage-si-my-data.json"
+EXPORT_FILE_NAME = "fieldsage-si-my-data.json"
 NOT_INCLUDED = [
     "Your password: only a scrypt hash of it is stored, and it is never exported.",
     "Login sessions: only a SHA-256 hash of each session token is stored.",
     "Photos: a photo you check is classified and then discarded. It is never saved.",
-    "Questions to the AI agent and its answers: they are not saved.",
+    "Questions to the SI agent and its answers: they are not saved.",
 ]
 
 
@@ -48,8 +48,8 @@ def export_data(db, user_id):
     saved = accounts.list_analyses(db, user_id)  # newest first; only this user's rows
     sessions = db.execute("SELECT COUNT(*) FROM sessions WHERE user_id = ?", (user_id,)).fetchone()[0]
     return {
-        "app": "TurfSage SI",
-        "what_this_is": "All the data TurfSage SI stores about your account.",
+        "app": "FieldSage SI",
+        "what_this_is": "All the data FieldSage SI stores about your account.",
         "exported_at": accounts.now().isoformat(),
         "account": {"username": user["username"], "created_at": user["created_at"],
                     "active_login_sessions": sessions},

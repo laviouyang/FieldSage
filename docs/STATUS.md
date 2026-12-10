@@ -1,6 +1,36 @@
-# TurfSage SI (was SpectralTurf AI) — status report
+# FieldSage SI (was SpectralTurf AI) — status report
 
-## Version 2.0 (branch `v3`, started 2026-12-06) — newest first
+## Version 2.0 redesign: FieldSage SI (branch `v2-redesign`, 2026-12-09) — newest
+
+Branch **`v2-redesign`**, made from `v3` (no branch `v2` exists; `v3` has the Version 2.0 ranges and
+safety & privacy work). Not merged, not pushed. Full write-up: `docs/STAGE_13_REDESIGN.md`.
+- **Name:** FieldSage SI (was SpectralTurf AI; "TurfSage SI" on `v3`). Tagline "See field problems
+  before they spread." Footer "FieldSage SI · Version 2.0 · December 2026". Data file download is
+  now `fieldsage-si-my-data.json`. Internal names (folder, repo, modules, env vars, DB tables, API
+  routes, storage keys, Render service names `spectralturf-backend/-frontend`) unchanged.
+- **"AI" → "SI"** in user-facing labels and messages (frontend + backend text, agent system prompt:
+  'You are "FieldSage SI"'). Kept "AI" in: "Preliminary AI result…" photo disclaimer (CLIP-based
+  model; approved safety wording), "AI-generated explanation…" under agent answers (Gemini), the
+  Sources "AI Models" disclosure, product names (Gemini, OpenAI CLIP), and code identifiers.
+- **New look:** dark left sidebar (bottom tab bar on phones), map card with the results panel beside
+  it, 16 px cards, "Satellite Blue" tokens, Space Grotesk + Inter, big stat cards (Inspection pill,
+  Median NDVI, Low Pixels), icon + word risk pills, one style for buttons/inputs/sliders/tabs/toasts,
+  focus rings, 150-250 ms transitions (off for reduced motion), new logo + favicon
+  (`frontend/public/logo.svg`), new homepage hero + 4 tool cards + 3-step strip.
+  New files: SideNav.jsx, RiskPill.jsx, redesign.css. MapView.jsx: resize watcher only.
+- **No functions changed** (no routes, fields, models, rules or tools; only text values and layout).
+- **Tests (2026-12-09):** backend test_accounts 16, ai_login 12, analyze_save 4, ask_focus 15,
+  assistant 48, field_list 10, indices (all), limits 23, multipart 25, photo_classify 32, predict 58,
+  privacy 33, ranges 28, regions 16, save_field 8; ml 15/13/20/11/6; frontend field_picker 7,
+  field_shapes 8, range_text 10, contrast 37 pairs; build OK. Test strings updated where they
+  compare visible text (test_assistant, test_predict, test_privacy, test_multipart).
+- **Clicked through in Chrome** (ports 8001/5175, throwaway DB, deleted): every item in the brief's
+  checklist (see STAGE_13 doc). Before/after screenshots: `docs/redesign_screenshots/` (git-ignored).
+- **Known, not caused by this stage:** occasional `sqlite3.ProgrammingError ... same thread` in the
+  backend when two weather-check requests arrive at once (dev mode sends them twice); seen before the
+  redesign too. Not fixed (backend logic is off-limits in this stage).
+
+## Version 2.0 (branch `v3`, started 2026-12-06; app then called TurfSage SI) — newest first
 
 Version 2.0 is being built for the Presidential SI Challenge on a NEW local branch **`v3`**
 (made from `version-2` at `94ecafa`; the student asked for `v3`, not `v2`). Add-on only. Not
@@ -14,7 +44,7 @@ merged and not pushed: the student decides when.
   toward the same lockout as the login page (5 wrong in 15 minutes -> 429). Button in the app's
   account menu with a red confirmation box ("This can't be undone", password, tick box,
   "Delete Forever").
-- **Download My Data:** `GET /api/account/export` -> one JSON file (`turfsage-si-my-data.json`)
+- **Download My Data:** `GET /api/account/export` -> one JSON file (`fieldsage-si-my-data.json`)
   with the username, the account's creation date, the number of active sessions, and every saved
   field and analysis (outline, excluded areas, dates, result numbers). Never the password, its
   hash, its salt or session tokens. Button in the same menu.

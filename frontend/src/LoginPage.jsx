@@ -21,7 +21,7 @@ export default function LoginPage() {
       <SiteNav />
       <main className="section container login-page">
         <div className="login-card">
-          <h1>{user ? 'You Are Logged In' : 'Log In to TurfSage SI'}</h1>
+          <h1>{user ? 'You Are Logged In' : 'Log In to FieldSage SI'}</h1>
           {user === undefined && <p className="muted">Checking…</p>}
           {user === null && (
             <>
@@ -30,8 +30,8 @@ export default function LoginPage() {
                 <Link to="/app">Continue Without an Account →</Link>
                 <br />
                 <span className="muted">
-                  Without an account you can still draw and analyze a field. My Fields, the AI checks
-                  and AI Diagnosis need an account.
+                  Without an account you can still draw and analyze a field. My Fields, the SI checks
+                  and SI Diagnosis need an account.
                 </span>
               </p>
             </>

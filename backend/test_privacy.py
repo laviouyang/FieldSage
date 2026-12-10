@@ -310,6 +310,6 @@ about = (SRC / "AboutPage.jsx").read_text(encoding="utf-8")
 check("32. the About page has the Safety & Privacy section (stored, never stored, Gemini, limits, checks, controls)",
       all(part in about for part in ("Safety &amp; Privacy", "What Is Stored", "What Is Never Stored",
                                      "What Is Sent to Gemini", "Limits That Protect the Site",
-                                     "Checks on the AI", "Download My Data", "Delete My Account", "scrypt")))
+                                     "Checks on SI Answers", "Download My Data", "Delete My Account", "scrypt")))
 
 print(f"\nAll {passed} privacy tests passed.")

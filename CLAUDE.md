@@ -1,4 +1,19 @@
-# TurfSage SI (was SpectralTurf AI) — project context for Claude Code
+# FieldSage SI (was SpectralTurf AI, then TurfSage SI) — project context for Claude Code
+
+**VERSION 2.0 REDESIGN (2026-12-09, branch `v2-redesign` from `v3`; not merged/pushed):** the app is
+now called **FieldSage SI**; tagline "See field problems before they spread."; footer "FieldSage SI ·
+Version 2.0 · December 2026". User-facing "AI" became "SI" (SI Weather Check, SI Check / SI
+Diagnosis tabs, Photo SI, SI model, SI agent; system prompt 'You are "FieldSage SI"'), EXCEPT honest
+AI disclosures: "Preliminary AI result..." (photo), "AI-generated explanation..." (agent label),
+Sources "AI Models", product names (Gemini, OpenAI CLIP). New dashboard look: SideNav.jsx (dark left
+sidebar; phone bottom tab bar), map card + results panel beside it, RiskPill.jsx (icon + word),
+redesign.css (loaded last), Space Grotesk + Inter, tokens in theme.css :root (bg #F8FAFC, card #FFF,
+text #0B1D2A, muted #5B6B7A, primary #2563EB, secondary #22C55E, warning #EAB308). Data colors
+unchanged. Logo/favicon = frontend/public/logo.svg (leaf in an orbit ring). Full list:
+docs/STAGE_13_REDESIGN.md. Rule for this stage: no function changes (only text values + layout).
+Known pre-existing backend issue (not fixed): sqlite "same thread" error on simultaneous
+weather-check requests.
+The TurfSage SI notes below describe branch `v3` (the name was changed again on `v2-redesign`).
 
 **VERSION 2.0 (2026-12-06, branch `v3`, for the Presidential SI Challenge):** the app is now called
 **TurfSage SI**, tagline "See turf problems before they spread.", footer "Version 2.0 — December
@@ -249,7 +264,7 @@ beginner-readable, and scientifically honest. Do not overengineer. Explain thing
   unchanged): export_data (own rows only; never password hash/salt/tokens), delete_account (password
   again via accounts.hash_password; one transaction: saved_analyses, sessions, users; then removes the
   user's usage counters in usage_limits.db if that file exists). main.py (appended at the end):
-  GET /api/account/export (JSON, Content-Disposition attachment turfsage-si-my-data.json) and
+  GET /api/account/export (JSON, Content-Disposition attachment fieldsage-si-my-data.json) and
   POST /api/account/delete {password} -> 200 / 403 "Wrong password. Your account was NOT deleted." /
   429 when locked (with limits on, wrong passwords here count toward the login lockout). Frontend
   PrivacyControls.jsx in the account menu (Download My Data; Delete My Account = password + tick box +
@@ -280,7 +295,7 @@ cd ..
 python ml/test_get_fields.py; python ml/test_get_ndvi_history.py; python ml/test_get_weather.py
 python ml/test_dataset_and_model.py; python ml/test_dataset_v3.py
 cd frontend; node scripts/test_field_picker.mjs; node scripts/test_field_shapes.mjs; npm.cmd run build
-node scripts/test_range_text.mjs; node scripts/check_contrast.mjs   # Version 2.0 (branch v3)
+node scripts/test_range_text.mjs; node scripts/check_contrast.mjs   # Version 2.0 (branch v3; contrast = 37 pairs on v2-redesign)
 ```
 (Git Bash: set PYTHONIOENCODING=utf-8 first, or printing can crash on this PC's GBK encoding.)
 

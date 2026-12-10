@@ -1,5 +1,6 @@
 /*
- * check_contrast.mjs - checks that the Version 2.0 interface colors are readable (2026-12-06).
+ * check_contrast.mjs - checks that the Version 2.0 interface colors are readable (2026-12-06;
+ * redesign pairs added 2026-12-09).
  * Run:  node scripts/check_contrast.mjs      (in the frontend folder)
  *
  * It reads the color variables from src/theme.css and checks the text/background pairs the
@@ -51,6 +52,22 @@ const PAIRS = [
   ['text', 'warn', 4.5, 'dark text on the yellow button'],
   ['red-ink', 'red-soft', 4.5, 'flagged text on the red background'],
   ['red-ink', 'surface', 4.5, 'error text on white'],
+  // Version 2.0 redesign (2026-12-09)
+  ['muted', 'card', 4.5, 'muted text (#5B6B7A) on cards'],
+  ['muted', 'bg', 4.5, 'muted text on the page background'],
+  ['muted', '#eef2f7', 4.5, 'tab / layer labels in the light tab track'],
+  ['primary', 'card', 4.5, 'selected tab label (white pill)'],
+  ['side-text', 'side-bg', 4.5, 'sidebar links on the dark sidebar'],
+  ['side-muted', 'side-bg', 4.5, 'sidebar section headings'],
+  ['#ffffff', 'side-hover', 4.5, 'hovered sidebar link'],
+  ['#ffffff', 'primary', 4.5, 'selected sidebar link'],
+  ['accent-light', 'side-bg', 3.0, 'focus ring on the dark sidebar and footer'],
+  ['primary', 'bg', 3.0, 'focus ring on the page'],
+  ['#334155', '#eef2f7', 4.5, '"Unknown" risk pill'],
+  ['red-ink', 'red-soft', 4.5, '"High" / "Inspect" risk pill'],
+  ['gold-ink', 'gold-soft', 4.5, '"Medium" risk pill'],
+  ['good-ink', 'good-soft', 4.5, '"Low" / "No area stands out" risk pill'],
+  ['primary', 'accent-soft', 4.5, 'selected tab in the phone tab bar'],
   ['good', 'surface', 1.0, '(green is used for borders/dots only, never for text: no minimum)'],
   ['warn', 'surface', 1.0, '(yellow is used for borders/dots only, never for text: no minimum)'],
 ];
