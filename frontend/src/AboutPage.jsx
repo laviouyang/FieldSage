@@ -44,7 +44,7 @@ export default function AboutPage() {
             <section id="project">
               <h2>The Project</h2>
               <p>
-                FieldSage SI (called SpectralTurf AI before Version 2.0) is a high-school project by Yuanzhi (Lavi) Ouyang. It started from one
+                FieldSage SI (formerly called SpectralTurf AI) is a high-school project by Yuanzhi (Lavi) Ouyang. It started from one
                 question: can free satellite images tell a grounds crew which part of a big grass field
                 to walk to first?
               </p>

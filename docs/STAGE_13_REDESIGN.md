@@ -133,6 +133,17 @@ Direction: a calm, data-first "mission control" dashboard.
 New files: `frontend/src/SideNav.jsx`, `frontend/src/RiskPill.jsx`, `frontend/src/redesign.css`
 (loaded last in `main.jsx`). Old CSS files were not deleted; the new file overrides them.
 
+## Follow-up (2026-12-13, student request)
+
+- "How It Works" is now **4 steps** everywhere: Draw Your Field → Satellite + SI Analysis (now also
+  says the map highlights where to look first; the old step 3 "Inspect the Right Spots First" was
+  folded into it) → Check a Photo → Ask the SI Agent. Same 4 steps in the homepage strip (it replaced
+  the 3-step "Satellite Image → SI Analysis → Clear Report" strip) and on /how-it-works. 2 x 2 on
+  medium screens, 1 column on phones.
+- **"Version 2.0" removed from the website:** footer now "FieldSage SI · December 2026"; homepage
+  section "What's New" (eyebrow "December 2026"); About says "formerly called SpectralTurf AI".
+  (Code comments and docs still say Version 2.0; users don't see them.)
+
 ## Screenshots
 
 `docs/redesign_screenshots/` (NOT committed: 12 PNGs, about 6 MB; git-ignored):

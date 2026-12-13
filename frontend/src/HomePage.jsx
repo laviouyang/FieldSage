@@ -93,11 +93,12 @@ const MAIN_TOOLS = [
   { icon: 'camera', title: 'SI Diagnosis + Ask FieldSage SI', text: 'Check a photo of a problem patch (preliminary, never saved), then ask questions answered from your field’s real data.' },
 ];
 
-// Version 2.0 redesign: "How it works" in 3 steps (the full version is on /how-it-works).
-const THREE_STEPS = [
-  { icon: 'satellite', title: 'Satellite Image', text: 'The least-cloudy free Sentinel-2 image of your field, with clouds and shadows removed.' },
-  { icon: 'chart', title: 'SI Analysis', text: 'Greenness, moisture and color checks, compared with what the SI model expected from recent weather.' },
-  { icon: 'list', title: 'Clear Report', text: 'Where to look first, how sure the SI is, and the image date. A person always makes the final call.' },
+// "How it works" in 4 steps (2026-12-13, student request; the same 4 steps as /how-it-works).
+const FOUR_STEPS = [
+  { icon: 'draw', title: 'Draw Your Field', text: 'Search a park or school and outline the turf on the map.' },
+  { icon: 'satellite', title: 'Satellite + SI Analysis', text: 'The least-cloudy Sentinel-2 image, checked against what the SI model expected from recent weather, shows where to look first.' },
+  { icon: 'camera', title: 'Check a Photo', text: 'Photo SI says which of 6 categories a patch looks most like: preliminary, for a turf expert to confirm.' },
+  { icon: 'chat', title: 'Ask the SI Agent', text: 'Ask about your fields and get answers from their real data, with dates. A person always makes the final call.' },
 ];
 
 // "What's New in Version 2.0" (2026-12-06). All three parts are built (docs/STATUS.md). Only list
@@ -175,8 +176,8 @@ export default function HomePage() {
         {/* ---- What's new in Version 2.0 (added 2026-12-06) ---- */}
         <section id="whats-new" className="section section-new" aria-labelledby="new-title">
           <div className="container">
-            <p className="eyebrow">Version 2.0 · December 2026</p>
-            <h2 id="new-title" className="section-title">What&apos;s New in Version 2.0</h2>
+            <p className="eyebrow">December 2026</p>
+            <h2 id="new-title" className="section-title">What&apos;s New</h2>
             <div className="feature-grid">
               {WHATS_NEW.map((n) => (
                 <div className="feature-card" key={n.title}>
@@ -189,12 +190,12 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ---- How it works in 3 steps (Version 2.0 redesign) ---- */}
+        {/* ---- How it works in 4 steps ---- */}
         <section id="steps" className="section section-steps" aria-labelledby="steps-title">
           <div className="container">
             <h2 id="steps-title" className="section-title">How It Works</h2>
             <ol className="step-strip">
-              {THREE_STEPS.map((st, i) => (
+              {FOUR_STEPS.map((st, i) => (
                 <li key={st.title} className="step-strip-item">
                   <span className="step-strip-icon"><Icon name={st.icon} size={22} /></span>
                   <div>

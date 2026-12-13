@@ -11,6 +11,8 @@ redesign.css (loaded last), Space Grotesk + Inter, tokens in theme.css :root (bg
 text #0B1D2A, muted #5B6B7A, primary #2563EB, secondary #22C55E, warning #EAB308). Data colors
 unchanged. Logo/favicon = frontend/public/logo.svg (leaf in an orbit ring). Full list:
 docs/STAGE_13_REDESIGN.md. Rule for this stage: no function changes (only text values + layout).
+2026-12-13 (student): "How It Works" = 4 steps (homepage strip + /how-it-works); "Version 2.0" removed
+from all visible website text (footer "FieldSage SI · December 2026", section "What's New").
 Known pre-existing backend issue (not fixed): sqlite "same thread" error on simultaneous
 weather-check requests.
 The TurfSage SI notes below describe branch `v3` (the name was changed again on `v2-redesign`).

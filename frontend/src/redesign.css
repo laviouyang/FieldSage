@@ -868,10 +868,10 @@ button.side-link[aria-selected='true']:hover:not(:disabled) {
   font-size: 1.1rem;
 }
 
-/* "How it works" in 3 steps */
+/* "How it works" in 4 steps */
 .step-strip {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--s2);
   margin: 0 0 var(--s3);
   padding: 0;
@@ -1200,5 +1200,23 @@ button.side-link[aria-selected='true']:hover:not(:disabled) {
   }
   .account-notice {
     bottom: 80px;
+  }
+}
+
+/* 4 steps: 2 x 2 on medium screens (2026-12-13) */
+@media (max-width: 1280px) {
+  .step-strip,
+  .steps-grid.steps-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 861px) and (max-width: 1280px) {
+  .step-strip-item:nth-child(2)::after {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .steps-grid.steps-4 {
+    grid-template-columns: 1fr;
   }
 }

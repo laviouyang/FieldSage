@@ -12,7 +12,7 @@ export const GITHUB_URL = 'https://github.com/laviouyang/SpectralTurf';
 // Version 2.0: the app is called FieldSage SI (was SpectralTurf AI; briefly "TurfSage SI" during
 // development on 2026-12-06). Tagline and version label (student brief, 2026-12-09).
 export const TAGLINE = 'See field problems before they spread.';
-export const VERSION_LABEL = 'Version 2.0 · December 2026';
+export const VERSION_LABEL = 'December 2026'; // "Version 2.0" removed from the site (2026-12-13, student)
 
 export { Brand };
 
