@@ -153,7 +153,7 @@ def percentages(probs):
 
 
 def result_from_probabilities(probs, info, today=None):
-    """The answer shown to the user (also given to Ask SpectralTurf)."""
+    """The answer shown to the user (also given to Ask FieldSage SI)."""
     classes = info["classes"]
     pct = percentages(probs)
     top = int(np.argmax(probs))

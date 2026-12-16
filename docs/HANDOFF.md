@@ -1,4 +1,4 @@
-# SpectralTurf AI: handoff for the next Claude session
+# FieldSage SI: handoff for the next Claude session
 
 Written 2026-10-14. Read this first, then `CLAUDE.md` (rules and per-stage detail),
 `docs/PROJECT_SPEC.md` (original requirements) and `README.md` (user-facing docs).
@@ -24,7 +24,7 @@ Written 2026-10-14. Read this first, then `CLAUDE.md` (rules and per-stage detai
   plus a "Your next step" line and a "what to observe" checklist that links to CSU Extension.
 
 ## Environment (Windows, PowerShell)
-- Project: `D:\Lavi\SpectralTurf`. GitHub: **https://github.com/laviouyang/SpectralTurf**
+- Project: `D:\Lavi\SpectralTurf`. GitHub: **https://github.com/laviouyang/FieldSage**
   (public, branch `main`, pushed and in sync as of 2026-10-14; first commit `1e79f20`).
 - Git 2.55 and Node 24.20 were installed via winget. A shell opened before an install needs
   its PATH refreshed:

@@ -1,5 +1,5 @@
 """
-assistant.py - Stage 10 Step 10: "Ask SpectralTurf", an AI assistant (agent) that answers
+assistant.py - Stage 10 Step 10: "Ask FieldSage SI", an AI assistant (agent) that answers
 questions about the user's fields using Google Gemini with FUNCTION CALLING (tool use).
 
 How it works (the "agent loop"):

@@ -11,7 +11,7 @@ Endpoints:
   POST /api/ai/my-fields      -> Stage 10 Step 8: the user's saved fields ranked by the AI check
   GET  /api/ai/what-if/limits, POST /api/ai/what-if -> Step 9: "What if?" weather scenarios (POST: login)
   POST /api/ai/weather-check  -> Steps 6-7: AI Weather Check for the field on the map (login)
-  POST /api/ai/ask            -> Step 10: "Ask SpectralTurf" AI assistant (Gemini + read-only tools) (login)
+  POST /api/ai/ask            -> Step 10: "Ask FieldSage SI" AI assistant (Gemini + read-only tools) (login)
   POST /api/fields            -> Version 2: save a field to My Fields WITHOUT analyzing it (login)
   POST /api/photo/classify    -> Stage 11: "Check a photo" - which photo category it LOOKS MOST LIKE,
                                  not a diagnosis (login; photo_classifier.py; photo never stored)
@@ -56,13 +56,12 @@ app = FastAPI(title="FieldSage SI backend")
 # CORS: browsers block a web page from calling a different address (our page is
 # on port 5173, this server is on 8000) unless the server says it's allowed.
 # We allow ONLY our own frontend, not every website.
-FRONTEND_ORIGINS = os.getenv("FRONTEND_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",")
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=[origin.strip() for origin in FRONTEND_ORIGINS],
-    allow_methods=["GET", "POST", "DELETE"],
-    allow_headers=["Content-Type", "Authorization"],
-)
+# The FRONTEND_ORIGINS setting replaces this whole list (addresses separated by commas).
+DEFAULT_ORIGINS = ("http://localhost:5173,http://127.0.0.1:5173,"
+                   "https://fieldsage.onrender.com,"                 # the website (Render)
+                   "https://spectralturf-frontend.onrender.com")  # its old address, still allowed
+FRONTEND_ORIGINS = os.getenv("FRONTEND_ORIGINS", DEFAULT_ORIGINS).split(",")
+# (The rule itself is switched on at the very end of this file.)
 
 # A drawn field needs only a handful of corners; this stops absurd requests.
 MAX_POLYGON_POINTS = 500
@@ -463,7 +462,7 @@ def weather_check(body: WeatherCheckRequest, user=Depends(required_user)):
         raise HTTPException(status_code=502, detail=str(e))
 
 
-# Stage 10 Step 10 (2026-11-15): "Ask SpectralTurf" AI assistant (backend/assistant.py).
+# Stage 10 Step 10 (2026-11-15): "Ask FieldSage SI" AI assistant (backend/assistant.py).
 class AskRequest(BaseModel):
     question: str = Field(..., max_length=5000, description="The user's question")
     geometry: dict | None = Field(None, description="The field on screen (GeoJSON Polygon or MultiPolygon), optional")
@@ -686,3 +685,16 @@ def delete_my_account(body: DeleteAccountRequest, request: Request, user=Depends
         raise HTTPException(status_code=403, detail=str(e))
     return {"status": "deleted", "deleted": deleted,
             "message": "Your account and everything saved under it were permanently deleted."}
+
+
+# ---------------------------------------------------------------------------
+# CORS rule (explained at the top, next to FRONTEND_ORIGINS). It must be added LAST: the last one
+# added wraps all the others, so the "limit reached" replies (429) above get the permission header
+# too. Without it, a website on another address could not read those messages (2026-12-15).
+# ---------------------------------------------------------------------------
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[origin.strip() for origin in FRONTEND_ORIGINS],
+    allow_methods=["GET", "POST", "DELETE"],
+    allow_headers=["Content-Type", "Authorization"],
+)

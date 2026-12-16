@@ -1,6 +1,6 @@
 # FieldSage SI (was SpectralTurf AI, then TurfSage SI) — project context for Claude Code
 
-**VERSION 2.0 REDESIGN (2026-12-09, branch `v2-redesign` from `v3`; not merged/pushed):** the app is
+**VERSION 2.0 REDESIGN (2026-12-09, branch `v2-redesign` from `v3`; pushed, not merged):** the app is
 now called **FieldSage SI**; tagline "See field problems before they spread."; footer "FieldSage SI ·
 Version 2.0 · December 2026". User-facing "AI" became "SI" (SI Weather Check, SI Check / SI
 Diagnosis tabs, Photo SI, SI model, SI agent; system prompt 'You are "FieldSage SI"'), EXCEPT honest
@@ -15,6 +15,12 @@ docs/STAGE_13_REDESIGN.md. Rule for this stage: no function changes (only text v
 from all visible website text (footer "FieldSage SI · December 2026", section "What's New").
 Known pre-existing backend issue (not fixed): sqlite "same thread" error on simultaneous
 weather-check requests.
+**REPO RENAME + NEW ADDRESS (2026-12-15, student):** everything in the repo says FieldSage SI (GitHub
+repo laviouyang/FieldSage, START_FIELDSAGE.bat, AskFieldSage.jsx). KEEP these old names: spectralturf.db,
+Render services/disk + https://spectralturf-backend.onrender.com, storage keys spectralturf_token /
+spectralturf_open_panels, env vars, API routes, the folder D:\Lavi\SpectralTurf. Website = new Render
+static site https://fieldsage.onrender.com (VITE_API_URL -> backend, so CORS matters now: DEFAULT_ORIGINS in
+main.py or FRONTEND_ORIGINS). Steps: docs/DEPLOY_RENDER.md. Never rewrite git history (dated proof).
 The TurfSage SI notes below describe branch `v3` (the name was changed again on `v2-redesign`).
 
 **VERSION 2.0 (2026-12-06, branch `v3`, for the Presidential SI Challenge):** the app is now called
@@ -22,9 +28,7 @@ The TurfSage SI notes below describe branch `v3` (the name was changed again on 
 2026". Interface colors (ONE place: `:root` in frontend/src/theme.css): background #F8FAFC, text
 #0B1D2A, accent #2563EB, good #22C55E, warning #EAB308, red kept for flags. DATA colors (map pixels,
 legends, charts, photo bars, region map) must NOT change. Logo = frontend/public/logo.svg
-(`LOGO_SRC` in Icons.jsx). Internal names (folder, repo, .bat, spectralturf.db, render.yaml
-services, storage keys, AskSpectralTurf.jsx) keep the old name. Details: docs/STATUS.md (top).
-Older notes below still say "SpectralTurf AI".
+(`LOGO_SRC` in Icons.jsx). Details: docs/STATUS.md.
 
 High school project, first for the **Congressional App Challenge** (deadline October 26, 2026,
 passed), now extended for **WAICY** (due **November 29, 2026**). Author: Yuanzhi (Lavi) Ouyang.
@@ -179,7 +183,7 @@ beginner-readable, and scientifically honest. Do not overengineer. Explain thing
   NOT verified: a real Gemini answer with a photo (Gemini returned 503 "busy" twice), camera button
   on a phone, Render memory/onnxruntime install.
 - 2026-11-26 later (student + mentor, on `version-2`): tab "Ask AI" -> "AI Diagnosis" (same id 'ask');
-  inside it "Check a photo" panel FIRST, then "Ask SpectralTurf — AI agent" panel (was a card), then a
+  inside it "Check a photo" panel FIRST, then "Ask FieldSage SI — AI agent" panel (was a card), then a
   disclaimer at the bottom (.ai-disclaimer, PhotoCheck.AI_DISCLAIMER). Photo panel removed from AI
   Check; AI Check titles lost "1."/"2.". photo_classifier.NOT_A_DIAGNOSIS (name kept) = new wording;
   assistant photo check now needs "preliminary" + "expert" (prompt rule 11, required_wording, retry
@@ -226,7 +230,7 @@ beginner-readable, and scientifically honest. Do not overengineer. Explain thing
   <img>; public/logo.svg removed). Nav order How It Works, Features, Sources, About. TITLE CASE for all
   headings, tabs, buttons, card/panel titles, nav (site + app); feature names capitalized in prose
   (Photo AI, Weather AI, What-If Simulator). App panel titles now "What-If Simulator", "Photo AI Check",
-  "Ask SpectralTurf AI — Agent". Top right shows only the username (tooltip "Logged in as ...").
+  "Ask FieldSage SI — Agent". Top right shows only the username (tooltip "Logged in as ...").
   Homepage: eyebrow "For Turf Teams · Satellite + AI Analysis"; h1 "Find Turf Damage Early With
   Satellite, Weather and Photo AI"; lead says the AI is tested on local Denver-area fields (TRUE for
   the Weather AI only; the Photo AI test photos are mostly public datasets/articles) and ends "to
@@ -293,6 +297,7 @@ python test_ai_login.py; python test_regions.py   # version-2 only
 python test_field_list.py; python test_photo_classify.py   # added 2026-11-26
 python test_multipart.py   # added 2026-11-27 (run node scripts/test_field_shapes.mjs first if fieldShapes.js changed)
 python test_ranges.py; python test_privacy.py   # added 2026-12-06 (Version 2.0, branch v3)
+python test_cors.py   # added 2026-12-15 (website on its own address)
 cd ..
 python ml/test_get_fields.py; python ml/test_get_ndvi_history.py; python ml/test_get_weather.py
 python ml/test_dataset_and_model.py; python ml/test_dataset_v3.py
@@ -358,7 +363,7 @@ disclaimer is now "Preliminary AI result — it can be wrong. Confirm with a tur
   - `indices.py` — pure numpy math: NDVI, NDMI, SCL cloud/shadow masking, stats,
     insufficient-evidence rule. No network. Tested by `test_indices.py`.
   - Later files: `render.py` (map pictures), `accounts.py` (Stage 9), `predict.py` (Stage 10 AI
-    checks), `assistant.py` (Ask SpectralTurf, Gemini), `limits.py` (public-site limits),
+    checks), `assistant.py` (Ask FieldSage SI, Gemini), `limits.py` (public-site limits),
     `check_keys.py`. Full endpoint list: docstring at the top of `main.py`.
   - `main.py` — endpoints (original ones below; see the main.py docstring for all):
     - `GET /api/health`
@@ -371,7 +376,7 @@ disclaimer is now "Preliminary AI result — it can be wrong. Confirm with a tur
   → http://localhost:5173 (use `npm.cmd`, or set the execution policy, since `npm` is a blocked .ps1).
   Files (main): App.jsx, MapView.jsx, SearchBox.jsx, polygonCheck.js, api.js, Results.jsx,
   leafletSetup.js, AccountPanel.jsx, AIWeatherCheck.jsx, MyFields.jsx, WhatIf.jsx,
-  AskSpectralTurf.jsx, ChatExtras.jsx, Panel.jsx, App.css.
+  AskFieldSage.jsx, ChatExtras.jsx, Panel.jsx, App.css.
   Extra on `ui-redesign`: router.jsx, Site.jsx, HomePage.jsx, AboutPage.jsx, SiteChrome.jsx,
   AppChrome.jsx, Icons.jsx, previewFacts.json, theme.css, site.css, appshell.css, public/logo.svg,
   public/preview/*.png.
@@ -542,7 +547,7 @@ tell the student what changed, the exact test command, and what success looks li
 (A photo-AI "Stage 9" was built and then fully removed on 2026-11-01 at the student's request.)
 
 ADD-ON ONLY — do not replace anything:
-- Everything SpectralTurf already does must keep working exactly the same: place search,
+- Everything FieldSage SI already does must keep working exactly the same: place search,
   drawing, Exclude tool, NDVI/NDMI analysis, the 0.20 / 5% inspection flag, map layers,
   data-quality panel, and all existing tests.
 - All new code goes in **new files** (`ml/`, `backend/predict.py`, a new React component).
@@ -576,7 +581,7 @@ Steps (details in the plan doc):
   6 POST /api/ai/weather-check (backend/predict.py) · 7 "AI Weather Check" panel below results ·
   8 "My Fields" ranking from the user's saved fields (READ ONLY from accounts; own fields only) ·
   9 "What if?" sliders, POST /api/ai/what-if ("Scenario estimate, not a forecast"; only values
-  inside the training range) · 10 "Ask SpectralTurf" assistant, POST /api/ai/ask (LLM key ONLY
+  inside the training range) · 10 "Ask FieldSage SI" assistant, POST /api/ai/ask (LLM key ONLY
   in backend/.env; tools = list_my_fields, get_saved_analysis, weather_check, rank_my_fields,
   what_if; answers only from tool results, mention image date + data quality, never prescribe
   watering or diagnose, own data only, rate limits) · 11 README, slides, demo.
@@ -680,7 +685,7 @@ Progress:
       (also capped by training range). GET /api/ai/what-if/limits?as_of= adds month + month_note +
       heat_note; what_if refuses others (no download). WhatIf.jsx reloads limits when the date
       changes, clamps the slider, shows "allowed X–Y °C in <Month>" + HEAT_NOTE. Tests 39-45 (45/45).
-- [x] Step 10 — "Ask SpectralTurf" (2026-11-15, student request; LLM = Google Gemini).
+- [x] Step 10 — "Ask FieldSage SI" (2026-11-15, student request; LLM = Google Gemini).
       backend/check_keys.py: checks CDSE login + Gemini "Say hello." (never prints keys).
       gemini-2.5-flash is CLOSED to new users -> default gemini-3.5-flash (GEMINI_MODEL in .env
       overrides; 3.8-flash/flash-latest often HTTP 503 "high demand"). thinkingLevel "low"
@@ -693,8 +698,8 @@ Progress:
       in tool results (rounding / % allowed), no watering amounts/schedules, no cause claims ->
       one retry, else "blocked". Limits: 500 chars, 5/min per user (or IP), 300/day server,
       6 tool rounds. Each question answered on its own (no chat memory). POST /api/ai/ask
-      (503 friendly message on key/Gemini problems). Frontend AskSpectralTurf.jsx = sidebar
-      "7. Ask SpectralTurf — AI assistant". Tests backend/test_assistant.py (fake Gemini; 39 at
+      (503 friendly message on key/Gemini problems). Frontend AskFieldSage.jsx = sidebar
+      "7. Ask FieldSage SI — AI assistant". Tests backend/test_assistant.py (fake Gemini; 39 at
       first, 48 after the photo tests).
       CHECK (student request): all tests passed; key loads without being printed (only sent in the
       x-goog-api-key header; .env not in git); ownership audit = 960 tool calls over 8 user/visitor
@@ -747,7 +752,7 @@ Progress:
 ## Known gaps / TODO
 - Overlay drawn as lon/lat-grid image on Web Mercator map: fine for field-sized areas, slight
   stretch possible near the 5 km max.
-- GitHub: https://github.com/laviouyang/SpectralTurf. `main` pushed 2026-11-22; `ui-redesign`
+- GitHub: https://github.com/laviouyang/FieldSage. `main` pushed 2026-11-22; `ui-redesign`
   is on GitHub too (see "Current status"). Older handoff summary: `docs/HANDOFF.md` (may be out of
   date; CLAUDE.md is the up-to-date record).
 - Render: deployed by the student (2026-11-25). Not checked by Claude there: rewrite of POST /

@@ -9,11 +9,10 @@ left sidebar (a bottom tab bar on phones), a big map card with the results besid
 cards. The full list of what changed, and where "AI" was kept on purpose (disclaimers about the
 outside AI models Gemini and CLIP), is in `docs/STAGE_13_REDESIGN.md`. Only
 the name, wording, logo and look changed; the science and the data colors (NDVI /
-NDMI maps, inspection map, charts) are the same. Some internal names still say "SpectralTurf" on
-purpose, because renaming them could break things: the project folder, the GitHub repository,
-`START_SPECTRALTURF.bat`, the database file `spectralturf.db`, the Render service names in
-`render.yaml`, browser storage keys, API routes (`/api/ai/...`), and code names such as
-`AskSpectralTurf.jsx`.
+NDMI maps, inspection map, charts) are the same. A few internal names still use the old
+name on purpose, because renaming them could break things: the project folder on the author's
+computer, the database file `spectralturf.db` (existing accounts), the Render service names and
+backend address in `render.yaml`, and two browser storage keys.
 
 ### Changing the logo
 
@@ -97,12 +96,12 @@ pip install -r requirements.txt
 |---|---|---|
 | `CDSE_CLIENT_ID` | yes | OAuth client ID from the dashboard |
 | `CDSE_CLIENT_SECRET` | yes | OAuth client secret (keep private) |
-| `FRONTEND_ORIGINS` | no | Website addresses allowed to call the backend. Default: `http://localhost:5173,http://127.0.0.1:5173` |
+| `FRONTEND_ORIGINS` | no | Website addresses allowed to call the backend. Default: your own computer (`http://localhost:5173`, `http://127.0.0.1:5173`) plus the Render website addresses `https://fieldsage.onrender.com` and `https://spectralturf-frontend.onrender.com` (old) |
 
 `.env` is listed in `.gitignore`, so it is never uploaded to GitHub.
 
-The frontend has one optional setting, `VITE_API_URL` (where the backend runs). The default is
-`http://localhost:8000`.
+The frontend has one optional setting, `VITE_API_URL` (where the backend runs). If it is not set, the
+website calls `/api/...` on its own address, and Vite passes that on to `http://localhost:8000`.
 
 ### 3. Frontend
 
@@ -334,7 +333,7 @@ normal variation.
 
 The homepage has a map of **7 US grass regions**. When a field is drawn, the app detects its region
 from the middle of the field (and the user can change it). The region is only a **label** on the
-results and in Ask SpectralTurf: the satellite math is the same everywhere.
+results and in Ask FieldSage SI: the satellite math is the same everywhere.
 
 | Region | Name | Common grasses (source) | Status |
 |---|---|---|---|

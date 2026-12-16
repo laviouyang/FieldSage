@@ -62,7 +62,7 @@ function LivePreview() {
   );
 }
 
-// Who SpectralTurf is built for (2026-11-26). "Built for" only: no claim that they use it yet.
+// Who FieldSage SI is built for (2026-11-26). "Built for" only: no claim that they use it yet.
 const AUDIENCE = [
   { icon: 'target', title: 'Sports-Field Managers', text: 'Schools, recreation centers and sports complexes that keep natural-grass fields playable.' },
   { icon: 'people', title: 'Park and School Grounds Crews', text: 'Teams who look after many acres of grass and need to know which spots to walk to first.' },

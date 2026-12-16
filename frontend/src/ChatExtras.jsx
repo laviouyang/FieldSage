@@ -1,5 +1,5 @@
 /*
- * ChatExtras.jsx - Photo and speech helpers for the "Ask SpectralTurf" chat.
+ * ChatExtras.jsx - Photo and speech helpers for the "Ask FieldSage SI" chat.
  *
  *  PhotoButton   pick or take ONE photo of the field. It is shrunk in the browser (max 1600 px)
  *                before uploading; the server removes hidden data such as the GPS location.

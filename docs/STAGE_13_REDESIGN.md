@@ -72,7 +72,7 @@ Tests updated only where they compare visible text: `test_assistant.py` (2 strin
 | Text | Where | Why |
 |---|---|---|
 | "**Preliminary AI result** — it can be wrong. Confirm with a turf expert before treating." | `PhotoCheck.jsx` (AI_DISCLAIMER), `photo_classifier.NOT_A_DIAGNOSIS`, the agent's required photo wording, `test_photo_classify.py` | Honest disclosure: the photo result comes from an AI model built on OpenAI's CLIP. It is also the exact safety wording the student and mentor approved on 2026-11-26, and the agent's answer checks require it. |
-| "**AI-generated** explanation based on FieldSage SI data. Confirm in person." | label under every agent answer (`assistant.UI_LABEL`, `AskSpectralTurf.jsx`) | Honest disclosure: the answer text is written by Google's Gemini model. |
+| "**AI-generated** explanation based on FieldSage SI data. Confirm in person." | label under every agent answer (`assistant.UI_LABEL`, `AskFieldSage.jsx`) | Honest disclosure: the answer text is written by Google's Gemini model. |
 | "**AI Models**" heading (and its table-of-contents link) | Sources page | It is the disclosure list of the outside AI tools used: Gemini, OpenAI CLIP, and our own gradient-boosting model. |
 | "Google Gemini", "OpenAI" / "CLIP ViT-B/32" | About, Sources, footer, agent panel | Names of real third-party products. |
 | "SpectralTurf AI" | About ("called SpectralTurf AI before Version 2.0"), "What's New" card | The app's old name (history). |
@@ -143,6 +143,13 @@ New files: `frontend/src/SideNav.jsx`, `frontend/src/RiskPill.jsx`, `frontend/sr
 - **"Version 2.0" removed from the website:** footer now "FieldSage SI · December 2026"; homepage
   section "What's New" (eyebrow "December 2026"); About says "formerly called SpectralTurf AI".
   (Code comments and docs still say Version 2.0; users don't see them.)
+
+## Follow-up (2026-12-15): the rest of the repo renamed
+
+Section 1's "left with the old name" list describes 2026-12-09. Since then the GitHub repository is
+`FieldSage`, and `START_FIELDSAGE.bat`, `AskFieldSage.jsx` / `askFieldSage()`, the router event,
+comments and older docs were renamed too. Still kept: `spectralturf.db`, the Render service names and
+backend address, the two browser storage keys and the local folder name.
 
 ## Screenshots
 

@@ -1,13 +1,14 @@
-# Putting SpectralTurf AI online with Render
+# Putting FieldSage SI online with Render
 
 This guide puts the website on the internet with [Render](https://render.com). Everything is
 already prepared in the code. You only click through Render's website and paste your keys.
 Running the app on your own computer works exactly as before.
 
 **What you'll end up with**
-- `https://spectralturf-frontend.onrender.com`: the website people open.
+- `https://fieldsage.onrender.com`: the website people open (the old address was
+  `https://spectralturf-frontend.onrender.com`).
 - `https://spectralturf-backend.onrender.com`: the Python server. People never open it directly.
-  The website forwards everything under `/api/...` to it.
+  The website sends everything under `/api/...` to it.
 
 **What it costs.** The website (static site) is free. The backend needs Render's smallest
 **paid** instance (starting around $7/month; check Render's pricing page). The reason is the
@@ -15,6 +16,30 @@ persistent disk: it keeps accounts and saved fields. On the free plan, every res
 them, and the free server falls asleep after 15 minutes without visitors.
 
 ---
+
+## The new website address (2026-12-15)
+
+The website moves to a new Render **static site**, `https://fieldsage.onrender.com`. The backend stays
+where it is, so accounts and saved fields are kept.
+
+1. Render → **New → Static Site** → repository `FieldSage`. Name: `fieldsage`. Pick the branch that
+   has the FieldSage SI code. Root directory `frontend`, build command `npm install && npm run build`,
+   publish directory `dist`.
+2. Environment variable on the **new static site**:
+   `VITE_API_URL` = `https://spectralturf-backend.onrender.com` (no `/` at the end). It is read while
+   the site is being **built**, so after changing it, deploy again.
+3. **Redirects/Rewrites** on the new static site: Source `/*`, Destination `/index.html`, Action
+   **Rewrite**. Without it, opening or reloading `/about` or `/app` gives "Not Found".
+4. Environment variable on the **backend** (`spectralturf-backend`):
+   `FRONTEND_ORIGINS` = `https://fieldsage.onrender.com,https://spectralturf-frontend.onrender.com`
+   (no spaces, no `/` at the end). It replaces the list built into `backend/main.py`, which already has
+   both addresses. The backend must also be redeployed with the new code.
+5. If Render gives the site a different address, use that one in step 4.
+
+People have to log in once more on the new address (the browser remembers logins per address).
+Their accounts are the same.
+
+The steps below describe the first deployment, with both services made from `render.yaml`.
 
 ## Before you start (checklist)
 
@@ -24,12 +49,12 @@ them, and the free server falls asleep after 15 minutes without visitors.
    - `CDSE_CLIENT_ID` and `CDSE_CLIENT_SECRET` (Copernicus)
    - `GEMINI_API_KEY` (Google Gemini)
 3. A Render account. Sign up at render.com with your GitHub account. Render will ask to see
-   your repositories; allow access to `SpectralTurf` only.
+   your repositories; allow access to `FieldSage` only.
 
 ## Step 1: Create both services from the Blueprint
 
 1. In Render, click **New → Blueprint**.
-2. Choose the `SpectralTurf` repository. Render finds `render.yaml` and shows 2 services:
+2. Choose the `FieldSage` repository. Render finds `render.yaml` and shows 2 services:
    `spectralturf-backend` and `spectralturf-frontend`.
 3. Render asks for the 3 secrets (`CDSE_CLIENT_ID`, `CDSE_CLIENT_SECRET`, `GEMINI_API_KEY`).
    Paste each value from your `.env`, with no quotes and no spaces.
@@ -51,7 +76,7 @@ them, and the free server falls asleep after 15 minutes without visitors.
 
 ## Step 3: Test the website
 
-Open the frontend address (`https://spectralturf-frontend.onrender.com`) and check:
+Open the frontend address (`https://fieldsage.onrender.com`) and check:
 
 | Test | What success looks like |
 |---|---|
@@ -60,7 +85,7 @@ Open the frontend address (`https://spectralturf-frontend.onrender.com`) and che
 | Make an account, log in, log out, log in again | Works; the analysis appears under "Your account" |
 | **Restart** the backend (Render → backend → Manual Deploy → Restart) | You're still able to log in and your saved fields are still there (the disk works) |
 | AI Weather Check, What if?, My Fields | Same kind of answers as locally |
-| Ask SpectralTurf: press a preset question | An answer with "AI-generated explanation…" |
+| Ask FieldSage SI: press a preset question | An answer with "AI-generated explanation…" |
 | Type a wrong password 5 times | "Too many wrong passwords for this username… wait 15 minutes" |
 
 If **everything** says "HTTP 404" or "could not reach the backend", the `/api/*` rewrite
@@ -77,7 +102,7 @@ message. The code is in `backend/limits.py`.
 |---|---|---|---|
 | New satellite analyses | 30 | 10 | 300 |
 | AI checks (weather check, What if?, My Fields) | 200 | 100 | 2,000 |
-| Ask SpectralTurf messages | 40 | 15 | 300 |
+| Ask FieldSage SI messages | 40 | 15 | 300 |
 | New accounts | – | 5 | 100 |
 
 The older limits still apply on top of these: 5 chat messages per minute, and the AI checks'

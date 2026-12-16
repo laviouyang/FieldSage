@@ -1,6 +1,6 @@
 """
 test_photo_classify.py - Checks for Stage 11 on the website (2026-11-26): "Check a photo"
-(POST /api/photo/classify, photo_classifier.py) and the classify_photo tool of Ask SpectralTurf.
+(POST /api/photo/classify, photo_classifier.py) and the classify_photo tool of Ask FieldSage SI.
 
 Uses the REAL shrunken model (photo_model/, committed) on made-up pictures, so no training photos
 are needed. No internet: Gemini is replaced by a fake. A throwaway in-memory database is used.
@@ -115,7 +115,7 @@ check("20. ...for every month from November to March, and no other month",
        pc.result_from_probabilities([1, 0, 0, 0, 0, 0], info, date(2026, m, 1))["notes"]] == [1, 2, 3, 11, 12])
 
 
-# ---- 21-29. Ask SpectralTurf: classify_photo tool, the photo never goes to Gemini ----
+# ---- 21-29. Ask FieldSage SI: classify_photo tool, the photo never goes to Gemini ----
 class FakeGemini:
     def __init__(self, *messages):
         self.messages, self.sent = list(messages), []

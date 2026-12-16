@@ -1,5 +1,5 @@
 /*
- * AskSpectralTurf.jsx - Stage 10 Step 10: "Ask SpectralTurf" chat panel.
+ * AskFieldSage.jsx - Stage 10 Step 10: "Ask FieldSage SI" chat panel.
  *
  * The question goes to OUR backend (POST /api/ai/ask), never straight to Gemini: the Gemini
  * key stays on the server. The backend lets Gemini look things up with read-only tools
@@ -10,7 +10,7 @@
  * (see ChatExtras.jsx).
  */
 import { useState } from 'react';
-import { askSpectralTurf } from './api.js';
+import { askFieldSage } from './api.js';
 import { MicButton, PhotoButton, ReadAloud } from './ChatExtras.jsx';
 
 // Version 2: questions are always about ONE picked field, so the presets are about that field.
@@ -62,7 +62,7 @@ function Answer({ text }) {
 
 // field (Version 2): 'screen' or a saved analysis id; questions are only about that field.
 // region (added 2026-11-25): the picked field's grass region 1-7, so answers can mention it.
-export default function AskSpectralTurf({ geometry, exclude, start, end, asOf, user, field, fieldLabel, region = null }) {
+export default function AskFieldSage({ geometry, exclude, start, end, asOf, user, field, fieldLabel, region = null }) {
   const [question, setQuestion] = useState('');
   const [chat, setChat] = useState([]); // newest last: {question, reply?, error?}
   const [busy, setBusy] = useState(false);
@@ -78,7 +78,7 @@ export default function AskSpectralTurf({ geometry, exclude, start, end, asOf, u
     setChat((c) => [...c, { question: q, photo: sentPhoto?.preview }]);
     let entry;
     try {
-      const reply = await askSpectralTurf({ question: q, geometry, exclude, start, end, as_of: asOf,
+      const reply = await askFieldSage({ question: q, geometry, exclude, start, end, as_of: asOf,
                                             photo: sentPhoto?.base64, field, region });
       entry = { question: q, photo: sentPhoto?.preview, reply };
     } catch (e) {

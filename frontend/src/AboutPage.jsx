@@ -1,5 +1,5 @@
 /*
- * AboutPage.jsx - "/about": how SpectralTurf works and what it can't do (added 2026-11-23).
+ * AboutPage.jsx - "/about": how FieldSage SI works and what it can't do (added 2026-11-23).
  *
  * 2026-11-27 later (student request): the methodology (satellite data, inspection flag, AI) moved
  * to HowItWorksPage.jsx and the sources to SourcesPage.jsx; this page is about the project itself.

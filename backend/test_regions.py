@@ -99,7 +99,7 @@ check("11. the user can change the region (sent by the website)",
 check("12. a region number outside 1-7 is refused (422)",
       client.post("/api/analyze", json={"geometry": FIELD, "region": 9}).status_code == 422)
 
-# ---- 4. Ask SpectralTurf gets the region ----
+# ---- 4. Ask FieldSage SI gets the region ----
 assistant.limiter = assistant.RateLimiter(per_minute=100)
 with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
     db_path = os.path.join(folder, "test.db")

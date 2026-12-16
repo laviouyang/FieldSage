@@ -423,7 +423,7 @@ pre {
 .ai-chart .estimate line { stroke: #c46a00; stroke-width: 1.5; }
 .ai-chart .estimate circle { fill: #fff; stroke: #c46a00; stroke-width: 2; }
 
-/* Stage 10 Step 10: Ask SpectralTurf chat panel */
+/* Stage 10 Step 10: Ask FieldSage SI chat panel */
 .ask-presets {
   display: flex;
   flex-wrap: wrap;
@@ -508,7 +508,7 @@ pre {
   padding: 0 10px 10px;
 }
 
-/* Ask SpectralTurf: photo + speech (ChatExtras.jsx) */
+/* Ask FieldSage SI: photo + speech (ChatExtras.jsx) */
 .ask-send {
   flex-wrap: wrap;
   gap: 6px;

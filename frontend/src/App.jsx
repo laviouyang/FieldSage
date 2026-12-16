@@ -31,7 +31,7 @@ import AccountPanel, { SavedAnalyses } from './AccountPanel.jsx';
 import MyFields from './MyFields.jsx';
 import WhatIf from './WhatIf.jsx';
 import AIWeatherCheck from './AIWeatherCheck.jsx';
-import AskSpectralTurf from './AskSpectralTurf.jsx';
+import AskFieldSage from './AskFieldSage.jsx';
 import Panel from './Panel.jsx';
 import FieldPicker, { distinctFields } from './FieldPicker.jsx';
 import { AccountMenu, EmptyState, ResultsSkeleton, Spinner } from './AppChrome.jsx';
@@ -827,7 +827,7 @@ export default function App() {
               )}
             </div>
 
-            {/* ===== AI Diagnosis (was "Ask AI"): photo check first, then Ask SpectralTurf ===== */}
+            {/* ===== AI Diagnosis (was "Ask AI"): photo check first, then Ask FieldSage SI ===== */}
             <div role="tabpanel" id="tabpanel-ask" aria-labelledby="tab-ask" hidden={tab !== 'ask'}>
               {!user ? loginNeeded('chat', 'Log in to use SI Diagnosis') : (
                 <>
@@ -849,7 +849,7 @@ export default function App() {
                       Pick a field above to start. Every question will be about that one field.
                     </p>
                   ) : askField === 'map' ? (
-                    <AskSpectralTurf
+                    <AskFieldSage
                       key="map"
                       field="screen"
                       region={fieldRegion}
@@ -862,7 +862,7 @@ export default function App() {
                       user={user}
                     />
                   ) : (
-                    <AskSpectralTurf
+                    <AskFieldSage
                       key={`saved-${askField}`}
                       field={askField}
                       region={regionOfPick(askField)}

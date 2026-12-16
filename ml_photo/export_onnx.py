@@ -92,7 +92,7 @@ def write_json(saved, results):
     full_coef[clf.classes_] = clf.coef_
     full_int[clf.classes_] = clf.intercept_
     JSON_FILE.write_text(json.dumps({
-        'about': 'SpectralTurf photo classifier v1 (Stage 11). CLIP ViT-B/32 image features (int8 ONNX) + '
+        'about': 'FieldSage SI photo classifier v1 (Stage 11). CLIP ViT-B/32 image features (int8 ONNX) + '
                  'multinomial logistic regression. "Looks most like", NOT a diagnosis.',
         'made_by': 'ml_photo/export_onnx.py from ml_photo/model/photo_logreg_v1.joblib',
         'trained_on': saved['trained_on'], 'clip_name': saved['clip_name'],

@@ -8,7 +8,7 @@ import { Link } from './router.jsx';
 import { Icon } from './Icons.jsx';
 import SideNav, { Brand } from './SideNav.jsx';
 
-export const GITHUB_URL = 'https://github.com/laviouyang/SpectralTurf';
+export const GITHUB_URL = 'https://github.com/laviouyang/FieldSage';
 // Version 2.0: the app is called FieldSage SI (was SpectralTurf AI; briefly "TurfSage SI" during
 // development on 2026-12-06). Tagline and version label (student brief, 2026-12-09).
 export const TAGLINE = 'See field problems before they spread.';

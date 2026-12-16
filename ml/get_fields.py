@@ -118,7 +118,7 @@ OVERPASS_URLS = [
     "https://overpass-api.de/api/interpreter",
     "https://overpass.kumi.systems/api/interpreter",  # a public mirror, tried only if the first fails
 ]
-HEADERS = {"User-Agent": "SpectralTurf student project (field outlines for a school AI project)"}
+HEADERS = {"User-Agent": "FieldSage SI student project (field outlines for a school AI project)"}
 # When a server says it's busy, wait this many seconds before each retry (Overpass asks
 # clients to wait longer each time instead of retrying right away).
 RETRY_WAITS = [30, 90]

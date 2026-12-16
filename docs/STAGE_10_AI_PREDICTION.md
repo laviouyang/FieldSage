@@ -19,7 +19,7 @@ learn **how green each field should be, given recent weather**. Then the app can
 This is AI because the model learns the patterns from data; we do not hand-write them.
 
 ## ADD-ON ONLY — do not replace anything
-This stage is an **add-on**. Everything SpectralTurf already does must keep working exactly
+This stage is an **add-on**. Everything FieldSage SI already does must keep working exactly
 the same: place search, drawing, Exclude tool, NDVI/NDMI analysis, the 0.20 / 5% inspection
 flag, map layers, data-quality panel, and all existing tests.
 - Put all new code in **new files** (`ml/`, `backend/predict.py`, a new React component).
@@ -142,7 +142,7 @@ flag, map layers, data-quality panel, and all existing tests.
 - Only allow slider values inside the range the model saw in training; show a warning outside it.
 - **Success:** move the sliders and watch the predicted risk update.
 
-## Step 10 — "Ask SpectralTurf" assistant (AI agent with tools)
+## Step 10 — "Ask FieldSage SI" assistant (AI agent with tools)
 **Files:** `backend/assistant.py`, new endpoint `POST /api/ai/ask`, new React chat panel
 - Uses an LLM API (Lavi chooses: Claude API or Gemini). The API key goes ONLY in
   `backend/.env`, read on the backend; never in the frontend, logs, or git.

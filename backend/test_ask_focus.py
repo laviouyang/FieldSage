@@ -1,5 +1,5 @@
 """
-test_ask_focus.py - Checks for Version 2's "pick ONE field first" in Ask SpectralTurf
+test_ask_focus.py - Checks for Version 2's "pick ONE field first" in Ask FieldSage SI
 (Context(focus=...) in assistant.py, and the optional "field" in POST /api/ai/ask).
 
 No internet, no Gemini key: Gemini and the satellite/weather lookups are fakes, and a

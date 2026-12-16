@@ -4,8 +4,8 @@ Written 2026-11-25. Status: **plan + empty folders only**. No model, no code, no
 
 ## 0. Rules for this stage
 
-- **ADD-ON ONLY.** Everything SpectralTurf already does (analysis, inspection rule, AI Weather
-  Check, What if?, Ask SpectralTurf, accounts, regions) must keep working exactly the same, and all
+- **ADD-ON ONLY.** Everything FieldSage SI already does (analysis, inspection rule, AI Weather
+  Check, What if?, Ask FieldSage SI, accounts, regions) must keep working exactly the same, and all
   existing tests must still pass. New code goes in new files (`ml_photo/` folder). Existing files
   may only get small additions (e.g. registering a new endpoint) — and only in a later step,
   after the student says so.
@@ -17,7 +17,7 @@ Written 2026-11-25. Status: **plan + empty folders only**. No model, no code, no
 ### ⚠ Decision needed before anything reaches the website
 
 The project rules (`docs/PROJECT_SPEC.md`, CLAUDE.md) say the app must **NOT claim to diagnose
-disease**, and Ask SpectralTurf is built to refuse naming a disease from a photo (prompt rule 11,
+disease**, and Ask FieldSage SI is built to refuse naming a disease from a photo (prompt rule 11,
 `DISEASE_RE`). A classifier with a `fungal_disease` / `insect_damage` label goes against that if
 it is shown as a diagnosis. Stages 1–3 below are **research only** (a notebook and a results
 report) and are fine. Before Step 4 (putting it in the app), the student must choose one of:
@@ -144,7 +144,7 @@ student's own Google Drive, not to a public place).
 
 ## 5. Later steps (only after the student decides — see section 0)
 
-- Step 3: Optional app panel / Ask SpectralTurf tool, worded as "looks most similar to", with
+- Step 3: Optional app panel / Ask FieldSage SI tool, worded as "looks most similar to", with
   Unsure and an expert-confirmation note. Never a treatment or watering instruction.
 - Step 4: Publish the dataset (below), README + slides.
 
@@ -166,7 +166,7 @@ Publishing is outward-facing: Claude will only prepare files; the student upload
 4. Create a free account at huggingface.co, then on this PC:
    `pip install huggingface_hub datasets` → `huggingface-cli login` (paste your own token yourself;
    never put it in the repo) → in Python:
-   `load_dataset("imagefolder", data_dir="export/")` then `.push_to_hub("<your-username>/spectralturf-turf-photos")`.
+   `load_dataset("imagefolder", data_dir="export/")` then `.push_to_hub("<your-username>/fieldsage-turf-photos")`.
    You can create it as **private** first, check it on the website, then make it public.
 
 ## 7. Timeline note

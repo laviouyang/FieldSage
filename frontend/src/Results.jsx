@@ -149,7 +149,7 @@ export default function Results({ result, layer, onLayerChange }) {
   return (
     <div className="results">
       <h3>Results</h3>
-      {/* Added 2026-11-25: the field's grass region and whether SpectralTurf is validated there. */}
+      {/* Added 2026-11-25: the field's grass region and whether FieldSage SI is validated there. */}
       {result.grass_region && (
         <div className={`notice ${result.grass_region.validated ? 'notice-info' : 'notice-warn'} region-result`}>
           <strong>Grass {result.grass_region.label}</strong> · {result.grass_region.status}

@@ -1,5 +1,6 @@
 {
-  "name": "spectralturf-frontend",
+  "name": "fieldsage-frontend",
+  "description": "FieldSage SI website: see field problems before they spread.",
   "private": true,
   "version": "0.1.0",
   "type": "module",

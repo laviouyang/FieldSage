@@ -1,11 +1,25 @@
 # FieldSage SI (was SpectralTurf AI) — status report
 
-## Version 2.0 redesign: FieldSage SI (branch `v2-redesign`, 2026-12-09) — newest
+## Repo rename + new website address (branch `v2-redesign`, 2026-12-15) — newest
+
+- The rest of the repo now says FieldSage SI: docs, comments, `START_FIELDSAGE.bat`,
+  `AskFieldSage.jsx` / `askFieldSage()`, npm package name, GitHub links
+  (github.com/laviouyang/FieldSage).
+- New website address `https://fieldsage.onrender.com` (a separate Render static site). The backend address
+  did not change. `backend/main.py` allows the new and the old website address (CORS); the
+  `FRONTEND_ORIGINS` setting can replace the list. Steps: `docs/DEPLOY_RENDER.md`.
+  The CORS rule is now added last in main.py, so the limit messages (429) reach the new website too.
+  Tests: backend/test_cors.py 4/4.
+- Kept on purpose: `spectralturf.db`, Render service/disk names and the backend address, browser
+  storage keys `spectralturf_token` / `spectralturf_open_panels`, the folder `D:\Lavi\SpectralTurf`,
+  and sentences about what the app used to be called.
+
+## Version 2.0 redesign: FieldSage SI (branch `v2-redesign`, 2026-12-09)
 
 Branch **`v2-redesign`**, made from `v3` (no branch `v2` exists; `v3` has the Version 2.0 ranges and
 safety & privacy work). Not merged, not pushed. Full write-up: `docs/STAGE_13_REDESIGN.md`.
 - **Name:** FieldSage SI (was SpectralTurf AI; "TurfSage SI" on `v3`). Tagline "See field problems
-  before they spread." Footer "FieldSage SI · Version 2.0 · December 2026". Data file download is
+  before they spread." Footer "FieldSage SI · December 2026". Data file download is
   now `fieldsage-si-my-data.json`. Internal names (folder, repo, modules, env vars, DB tables, API
   routes, storage keys, Render service names `spectralturf-backend/-frontend`) unchanged.
 - **"AI" → "SI"** in user-facing labels and messages (frontend + backend text, agent system prompt:
@@ -111,7 +125,7 @@ Full write-up: `docs/STAGE_12_RANGES.md`. Raw output: `ml/results_ranges.md`.
   still at `frontend/public/logo.png` (not deleted).
 - **Homepage:** new "What's New in Version 2.0" section (`WHATS_NEW` in `HomePage.jsx`); it lists
   only what is really built and is updated after each part.
-- **Left with the old name on purpose** (renaming risks breaking things): the project folder and
+- **Left with the old name at that time; most were renamed on 2026-12-15** (renaming risks breaking things): the project folder and
   GitHub repository `SpectralTurf`, `START_SPECTRALTURF.bat`, the database file `spectralturf.db`,
   Render service names in `render.yaml`, browser storage keys, code names (`AskSpectralTurf.jsx`,
   `askSpectralTurf`), code comments, the "about" text inside `turfRegions.json` /
@@ -122,7 +136,7 @@ Full write-up: `docs/STAGE_12_RANGES.md`. Raw output: `ml/results_ranges.md`.
 
 ---
 
-# Older report (2026-11-25), kept as written. It uses the old name SpectralTurf AI.
+# Older report (2026-11-25). The app was called SpectralTurf AI then; the name was updated on 2026-12-15.
 
 Written for another AI assistant to catch up. The full, detailed project log is `CLAUDE.md`
 (root); the original requirements are `docs/PROJECT_SPEC.md`. No secrets, keys, `.env` contents
@@ -194,7 +208,7 @@ no assistant should merge without being asked.
 - Both — AI Weather Check: expected vs actual NDVI for the latest clear image, next-week risk, chart, cloudy-day estimate. V2: in the "AI Check" tab as "1.", with a field drop-down (map field or any saved field).
 - Both — What if? weather scenario sliders (limits from training data and the month). V2: "2." in the AI Check tab, with a field drop-down.
 - Both — My Fields AI ranking ("check these first").
-- Both — Ask SpectralTurf (Gemini) with photo upload, voice typing, read aloud. V2: you must pick ONE field first; all answers are about that field.
+- Both — Ask FieldSage SI (Gemini) with photo upload, voice typing, read aloud. V2: you must pick ONE field first; all answers are about that field.
 - V2 — My Fields, AI Check and Ask AI tabs need an account (🔒 shown for visitors). Since 2026-11-25 the backend also requires login for POST /api/ai/weather-check, /api/ai/what-if and /api/ai/ask (401 for visitors).
 - Both — Off-season message outside April–October.
 
@@ -214,11 +228,11 @@ no assistant should merge without being asked.
 | 2026-11-23 | 37b050d | version-2 | UI redesign: homepage, about page, tabbed map app. |
 | 2026-11-22 | 71840e5 | both | Render deploy prep: render.yaml, env-var paths, usage limits, deploy guide. |
 | 2026-11-22 | 971f8f5 | both | Progress notes: collapsible sidebar, photo + speech. |
-| 2026-11-22 | 7ca43a3 | both | Ask SpectralTurf: photo upload, voice typing, read aloud. |
+| 2026-11-22 | 7ca43a3 | both | Ask FieldSage SI: photo upload, voice typing, read aloud. |
 | 2026-11-22 | 8ba1d70 | both | Sidebar sections became collapsible panels. |
 | 2026-11-15 | c56c352 | both | Assistant tests (fake Gemini, no internet). |
-| 2026-11-15 | 8700b08 | both | Ask SpectralTurf chat panel. |
-| 2026-11-15 | 8ee416e | both | Ask SpectralTurf agent (Gemini function calling, read-only tools). |
+| 2026-11-15 | 8700b08 | both | Ask FieldSage SI chat panel. |
+| 2026-11-15 | 8ee416e | both | Ask FieldSage SI agent (Gemini function calling, read-only tools). |
 
 ---
 
@@ -253,7 +267,7 @@ no assistant should merge without being asked.
 
 ---
 
-## 5. Ask SpectralTurf agent (`backend/assistant.py`, `POST /api/ai/ask`)
+## 5. Ask FieldSage SI agent (`backend/assistant.py`, `POST /api/ai/ask`)
 
 - **LLM:** Google Gemini via REST function calling; default model `gemini-3.5-flash`
   (`GEMINI_MODEL` can override); key only in the backend environment, sent in a header, never to the browser.
@@ -265,7 +279,7 @@ no assistant should merge without being asked.
   result (rounding/percent allowed); no watering amounts/schedules; no cause claims; no
   disease/pest diagnosis (also from photos). One retry, then the answer is blocked.
   Gemini never receives usernames, field names or coordinates. Answers carry
-  "AI-generated explanation based on SpectralTurf data. Confirm in person."
+  "AI-generated explanation based on FieldSage SI data. Confirm in person."
 - **Limits:** questions ≤ 500 characters; 5 per minute per user (or address); 300 per day for
   the whole server; at most 6 tool rounds; 90 s timeout. With usage limits on (Render): chat
   40/day per user, 15 per visitor, 300 total. No chat memory (each question stands alone).

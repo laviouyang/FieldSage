@@ -1,6 +1,6 @@
 /*
  * theme.css - FieldSage SI design system. THE ONE PLACE for interface colors.
- * (First added 2026-11-23 as the SpectralTurf redesign; recolored 2026-12-06 for Version 2.0;
+ * (First added 2026-11-23 as the FieldSage SI redesign; recolored 2026-12-06 for Version 2.0;
  * "Satellite Blue" tokens, Space Grotesk + Inter and 16 px card corners added 2026-12-09 for the
  * Version 2.0 redesign. The new layout itself is in redesign.css.)
  * Loaded after App.css, so these rules restyle the existing components without changing them.

@@ -1,6 +1,6 @@
 @echo off
 REM ============================================================
-REM  SpectralTurf - one-click start
+REM  FieldSage SI - one-click start
 REM  Put this file in D:\Lavi\SpectralTurf and double-click it.
 REM  It opens 3 windows: Backend, Frontend, and Claude Code,
 REM  then opens the app in your browser.
@@ -10,10 +10,10 @@ REM ============================================================
 set PROJECT=D:\Lavi\SpectralTurf
 
 REM 1) Backend (Python / FastAPI) on port 8000
-start "SpectralTurf Backend" cmd /k "cd /d %PROJECT%\backend && call venv\Scripts\activate.bat && uvicorn main:app --reload"
+start "FieldSage SI Backend" cmd /k "cd /d %PROJECT%\backend && call venv\Scripts\activate.bat && uvicorn main:app --reload"
 
 REM 2) Frontend (React / Vite) on port 5173
-start "SpectralTurf Frontend" cmd /k "cd /d %PROJECT%\frontend && npm run dev"
+start "FieldSage SI Frontend" cmd /k "cd /d %PROJECT%\frontend && npm run dev"
 
 REM 3) Claude Code, continuing your last conversation
 start "Claude Code" cmd /k "cd /d %PROJECT% && claude --continue"

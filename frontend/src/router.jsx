@@ -9,7 +9,7 @@
  */
 import { useEffect, useState } from 'react';
 
-const CHANGE = 'spectralturf:navigate';
+const CHANGE = 'fieldsage:navigate';
 
 // Go to another page without reloading. "to" may include a #section, e.g. "/#how".
 export function navigate(to) {

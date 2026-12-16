@@ -1,5 +1,5 @@
 /*
- * region.js - Version 2 (2026-11-25): where SpectralTurf is "available".
+ * region.js - Version 2 (2026-11-25): where FieldSage SI is "available".
  *
  * Search now works for any address, but the AI was trained only on real Colorado
  * (Denver-area) fields, and the inspection cutoffs were chosen from Colorado fields.

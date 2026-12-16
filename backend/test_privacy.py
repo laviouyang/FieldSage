@@ -26,7 +26,7 @@ from pathlib import Path
 
 # Throwaway folders, set BEFORE the app is imported: the accounts database, the usage-limits
 # database, and the temporary folder that Python (and any library) would use for scratch files.
-WORK = Path(tempfile.mkdtemp(prefix="turfsage_privacy_test_"))
+WORK = Path(tempfile.mkdtemp(prefix="fieldsage_privacy_test_"))
 SCRATCH = WORK / "scratch"
 SCRATCH.mkdir()
 os.environ["DATABASE_PATH"] = str(WORK / "accounts.db")

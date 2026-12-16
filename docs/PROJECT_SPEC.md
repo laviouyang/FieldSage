@@ -1,4 +1,7 @@
-You are my software development partner for SpectralTurf AI, a high school project for the Congressional App Challenge with a deadline of October 26, 2026.
+> The original project request. The app was called SpectralTurf AI when this was written; the name was
+> updated to FieldSage SI on 2026-12-15 (the original wording is in the git history).
+
+You are my software development partner for FieldSage SI, a high school project for the Congressional App Challenge with a deadline of October 26, 2026.
 
 I want you to help me build the entire working MVP described below. I am a high school student, so the code must be simple, understandable, scientifically responsible, and achievable on a short timeline. I must be able to explain every major part of the app to judges.
 
@@ -29,7 +32,7 @@ The Request Builder is only a diagnostic tool. The final app must make its own r
 
 ## Product purpose
 
-SpectralTurf AI helps users select a sports-field turf area, retrieve real Sentinel-2 satellite observations, calculate vegetation indices, and prioritize areas that may need human inspection.
+FieldSage SI helps users select a sports-field turf area, retrieve real Sentinel-2 satellite observations, calculate vegetation indices, and prioritize areas that may need human inspection.
 
 It does not diagnose plant diseases, prove drought, prescribe watering durations, or control irrigation equipment.
 

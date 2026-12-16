@@ -1,5 +1,5 @@
 """
-test_assistant.py - Checks for the "Ask SpectralTurf" assistant (assistant.py + POST /api/ai/ask).
+test_assistant.py - Checks for the "Ask FieldSage SI" assistant (assistant.py + POST /api/ai/ask).
 
 No internet, no Copernicus, no Gemini key needed: Gemini is replaced by a FAKE that plays back
 prepared answers, and the satellite/weather lookups are replaced by fakes too. A temporary

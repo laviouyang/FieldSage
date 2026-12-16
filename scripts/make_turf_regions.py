@@ -1,4 +1,4 @@
-"""make_turf_regions.py - writes the SpectralTurf grass-region data (added 2026-11-25).
+"""make_turf_regions.py - writes the FieldSage SI grass-region data (added 2026-11-25).
 
 Run from the project folder:   python scripts/make_turf_regions.py .
 Writes frontend/src/turfRegions.json and backend/turf_regions.json (identical content).

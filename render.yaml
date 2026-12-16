@@ -1,4 +1,4 @@
-# render.yaml - Render "Blueprint" for TurfSage SI (was SpectralTurf AI; added 2026-11-22).
+# render.yaml - Render "Blueprint" for FieldSage SI (was SpectralTurf AI; added 2026-11-22).
 # Step-by-step instructions: docs/DEPLOY_RENDER.md
 #
 # Two services:
@@ -6,6 +6,11 @@
 #                              accounts database, the usage-limit counts and the AI cache.
 #   2. spectralturf-frontend - the React website (static files). Requests to /api/* are passed
 #                              on to the backend, so the website and API share one address.
+#
+# The service names below keep the old app name on purpose: renaming one here makes Render create
+# a NEW service (for the backend that would mean a new address and an empty accounts disk).
+# Since 2026-12-15 the website moves to a separate static site, https://fieldsage.onrender.com,
+# made by hand on Render (docs/DEPLOY_RENDER.md, "The new website address").
 #
 # SECRETS ARE NEVER WRITTEN HERE. Entries with "sync: false" are filled in on Render's
 # website when the Blueprint is created.

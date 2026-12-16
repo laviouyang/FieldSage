@@ -1,5 +1,5 @@
 """
-limits.py - Safety limits for running SpectralTurf as a public website (added 2026-11-22).
+limits.py - Safety limits for running FieldSage SI as a public website (added 2026-11-22).
 
 Why: every new satellite analysis spends our free Copernicus quota, and every chat message
 spends our Gemini quota. Without limits, one person (or a bot) could use them all up.
@@ -14,7 +14,7 @@ environment variables named in brackets):
   - Per day, per logged-in user / per visitor's internet address / for the whole server:
       new satellite analyses ("analysis")         30 / 10 / 300
       AI checks: weather check, What if?, My Fields ("ai_check")   200 / 100 / 2000
-      chat messages to Ask SpectralTurf ("chat")   40 / 15 / 300
+      chat messages to Ask FieldSage SI ("chat")   40 / 15 / 300
       photo checks, "Check a photo" ("photo"; login only)   50 / - / 1000   (added 2026-11-26)
     The AI checks also keep their own Copernicus budget (predict.DAILY_PU_BUDGET).
   - "Per day" means per calendar day on the server's clock (UTC on Render).
