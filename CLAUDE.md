@@ -21,6 +21,10 @@ Render services/disk + https://spectralturf-backend.onrender.com, storage keys s
 spectralturf_open_panels, env vars, API routes, the folder D:\Lavi\SpectralTurf. Website = new Render
 static site https://fieldsage.onrender.com (VITE_API_URL -> backend, so CORS matters now: DEFAULT_ORIGINS in
 main.py or FRONTEND_ORIGINS). Steps: docs/DEPLOY_RENDER.md. Never rewrite git history (dated proof).
+**HERO TEXT (2026-12-18, student, from the competition proposal):** homepage hero eyebrow / h1 /
+sentence / small features line (.hero-note.hero-extras) / trust line "Free · Validated in the Denver
+Area · No Account Needed to Analyze". The h1 is no longer the tagline; TAGLINE stays in the footer and
+the page title. Text only; no font sizes, colors or buttons changed.
 The TurfSage SI notes below describe branch `v3` (the name was changed again on `v2-redesign`).
 
 **VERSION 2.0 (2026-12-06, branch `v3`, for the Presidential SI Challenge):** the app is now called

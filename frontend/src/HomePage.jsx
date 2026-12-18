@@ -16,7 +16,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from './router.jsx';
 import { Icon } from './Icons.jsx';
-import { SiteFooter, SiteNav, TAGLINE } from './SiteChrome.jsx';
+import { SiteFooter, SiteNav } from './SiteChrome.jsx';
 import facts from './previewFacts.json';
 import RegionMap from './RegionMap.jsx';
 
@@ -126,16 +126,23 @@ export default function HomePage() {
       <a href="#main" className="skip-link">Skip to content</a>
       <SiteNav />
       <main id="main">
-        {/* ---- Hero (Version 2.0 redesign, 2026-12-09): big tagline, one sentence, one button ---- */}
+        {/* ---- Hero (2026-12-18: wording from the competition proposal; the tagline stays in the footer) ---- */}
         <section className="hero">
           <div className="container hero-grid">
             <div className="hero-copy">
-              <p className="eyebrow">For Turf Teams · Satellite + SI Analysis</p>
-              <h1 className="hero-title">{TAGLINE}</h1>
+              <p className="eyebrow">For School, Park &amp; Sports Field Crews · Satellite + SI Forecasting</p>
+              <h1 className="hero-title">
+                Turn free satellite images into an SI inspection map, with forecasts, photo diagnosis
+                and a built-in assistant.
+              </h1>
               <p className="hero-sentence">
-                Find turf damage early, learn its likely cause and fix it sooner, with free satellite
-                images, weather and photo checks that show which parts of a park or sports field may
-                warrant a closer look.
+                FieldSage SI predicts what each field should look like given recent weather, with a
+                range that shows how sure it is. Fields falling behind get flagged and ranked, so crews
+                know where to inspect first.
+              </p>
+              <p className="hero-note hero-extras">
+                Greenness &amp; moisture map layers · What-If Simulator for dry spells and heat waves ·
+                Clouds removed, image date shown
               </p>
               <div className="hero-actions">
                 <Link to="/login" className="btn btn-primary btn-lg">
@@ -143,7 +150,7 @@ export default function HomePage() {
                 </Link>
                 <Link to="/how-it-works" className="btn btn-secondary btn-lg">See How It Works</Link>
               </div>
-              <p className="hero-note">Free to Try · Validated in the Denver Area · No Account Needed to Analyze</p>
+              <p className="hero-note">Free · Validated in the Denver Area · No Account Needed to Analyze</p>
             </div>
             <LivePreview />
           </div>
