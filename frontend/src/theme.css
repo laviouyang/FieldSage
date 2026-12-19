@@ -23,15 +23,15 @@
  */
 :root {
   /* Version 2.0 names */
-  --bg: #f8fafc;
+  --bg: #eef4fd; /* 2026-12-19: bluer page background (was #f8fafc) */
   --card: #ffffff;
-  --text: #0b1d2a;
-  --muted: #5b6b7a;
+  --text: #0a1a33;
+  --muted: #4f6584;
   --primary: #2563eb;
   --secondary: #22c55e;
   --accent: #2563eb;
   --accent-hover: #1d4ed8;
-  --accent-soft: #eff6ff;
+  --accent-soft: #eaf2fe;
   --accent-light: #93c5fd; /* accent for text on the dark background */
   --good: #22c55e;
   --good-ink: #166534;
@@ -48,16 +48,16 @@
   --gold: var(--warn);
   --red: #c94a3f;
 
-  --ink: #0b1d2a;
+  --ink: #0a1a33;
   --ink-muted: var(--muted);
   --surface: var(--card);
   /* the dark sidebar (Version 2.0 redesign) */
-  --side-bg: #0b1d2a;
+  --side-bg: #0b2147; /* deeper blue sidebar (was #0b1d2a) */
   --side-text: #e2e8f0;
   --side-muted: #94a3b8;
-  --side-hover: #16293a;
-  --line: #e2e8f0;
-  --line-strong: #cbd5e1;
+  --side-hover: #16325f;
+  --line: #d6e2f3;
+  --line-strong: #bcd0ea;
   --mint-soft: var(--accent-soft);
   --gold-soft: #fef9c3;
   --gold-ink: #713f12;
@@ -79,8 +79,10 @@
   --shadow: 0 6px 20px rgba(11, 29, 42, 0.07), 0 2px 6px rgba(11, 29, 42, 0.04);
   --shadow-lg: 0 18px 48px rgba(11, 29, 42, 0.18), 0 4px 12px rgba(11, 29, 42, 0.08);
 
-  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-head: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-head: 'IBM Plex Sans', system-ui, sans-serif;
+  /* 2026-12-19 (student): scientific/tech look = IBM Plex Sans + IBM Plex Mono for numbers and labels */
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
   --ease: 200ms ease; /* one speed for hovers and tab changes (150-250 ms) */
   --sidebar-w: 248px;
 }

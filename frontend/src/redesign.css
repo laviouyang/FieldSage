@@ -793,7 +793,7 @@ button.side-link[aria-selected='true']:hover:not(:disabled) {
   font-size: clamp(1.6rem, 2.8vw, 2.3rem);
 }
 .section-tint {
-  background: #f1f5f9;
+  background: #e4edfa;
 }
 .eyebrow {
   color: var(--accent-hover);
@@ -1225,3 +1225,20 @@ button.side-link[aria-selected='true']:hover:not(:disabled) {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---- 2026-12-19 (student): bluer, more scientific/tech look ----
+ * Numbers, dates and small labels use IBM Plex Mono, like an instrument readout.
+ * Text and headings use IBM Plex Sans. Colors only changed in theme.css :root; data colors unchanged. */
+.eyebrow,
+.key-value,
+.stat-number,
+.stat-value,
+.result-big,
+.result-rows dd,
+.panel-status,
+.step-strip-num,
+.result-label {
+  font-family: var(--font-mono);
+}
+.eyebrow { letter-spacing: 0.06em; }
+h1, h2, h3, .hero-title, .section-title { letter-spacing: -0.01em; }
