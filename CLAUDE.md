@@ -25,6 +25,11 @@ main.py or FRONTEND_ORIGINS). Steps: docs/DEPLOY_RENDER.md. Never rewrite git hi
 sentence / small features line (.hero-note.hero-extras) / trust line "Free · Validated in the Denver
 Area · No Account Needed to Analyze". The h1 is no longer the tagline; TAGLINE stays in the footer and
 the page title. Text only; no font sizes, colors or buttons changed.
+**FIND + SOLVE, SI EMPHASIS (2026-12-19, student; edited from a Claude session, text only):** homepage
+eyebrow, hero sentence, hero features line, "Four SI Features: Find the Problem, Then Solve It" section
+(each card names its kind of SI: machine perception / machine learning / computer vision / LLM agent),
+How It Works steps (home + /how-it-works: SI Finds the Problem / SI Finds the Likely Cause / Solve It
+Sooner), Features title and CTA. "Solve" = likely cause + planning; still no watering advice or diagnosis.
 The TurfSage SI notes below describe branch `v3` (the name was changed again on `v2-redesign`).
 
 **VERSION 2.0 (2026-12-06, branch `v3`, for the Presidential SI Challenge):** the app is now called

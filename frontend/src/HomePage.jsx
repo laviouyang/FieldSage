@@ -86,19 +86,20 @@ const FEATURES = [
 ];
 
 // Version 2.0 redesign (2026-12-09): the 4 main tools, shown right under the hero.
+// 2026-12-19 (student): each tool says which kind of SI it is and whether it FINDS or helps SOLVE a problem.
 const MAIN_TOOLS = [
-  { icon: 'target', title: 'Inspection', text: 'Outline a field and get the least-cloudy Sentinel-2 image: greenness, moisture and a map of the spots that may warrant a closer look.' },
-  { icon: 'chart', title: 'SI Weather Check', text: 'Compares the newest clear image with what the SI model expected from recent weather, with a likely range and next-week risk.' },
-  { icon: 'sliders', title: 'What-If Simulator', text: 'Try dry days, rain and heat for the next 2 weeks and see the estimated greenness. A scenario, not a forecast.' },
-  { icon: 'camera', title: 'SI Diagnosis + Ask FieldSage SI', text: 'Check a photo of a problem patch (preliminary, never saved), then ask questions answered from your field’s real data.' },
+  { icon: 'target', title: 'Find It: SI Inspection', text: 'Machine perception. Reads infrared light from the least-cloudy Sentinel-2 image, removes clouds pixel by pixel, and maps greenness, moisture and the spots that may warrant a closer look.' },
+  { icon: 'chart', title: 'Find It Early: SI Weather Check', text: 'Machine learning. A model trained on 38,342 examples from Colorado fields predicts how green each field should be for the recent weather, with an 80% range and next-week risk, so fields falling behind stand out.' },
+  { icon: 'camera', title: 'Solve It: SI Diagnosis', text: 'Computer vision. Take a photo of the problem patch and see its most likely cause (drought, disease, insects, wear or dormancy), or “Uncertain”, so the right fix starts sooner. Preliminary, never saved.' },
+  { icon: 'chat', title: 'Plan the Fix: Ask FieldSage SI + What-If', text: 'LLM agent. Ask which field to visit first and why it was flagged, answered only from your field’s real data, and test how a dry spell or heat wave could change it over the next 2 weeks.' },
 ];
 
 // "How it works" in 4 steps (2026-12-13, student request; the same 4 steps as /how-it-works).
 const FOUR_STEPS = [
   { icon: 'draw', title: 'Draw Your Field', text: 'Search a park or school and outline the turf on the map.' },
-  { icon: 'satellite', title: 'Satellite + SI Analysis', text: 'The least-cloudy Sentinel-2 image, checked against what the SI model expected from recent weather, shows where to look first.' },
-  { icon: 'camera', title: 'Check a Photo', text: 'Photo SI says which of 6 categories a patch looks most like: preliminary, for a turf expert to confirm.' },
-  { icon: 'chat', title: 'Ask the SI Agent', text: 'Ask about your fields and get answers from their real data, with dates. A person always makes the final call.' },
+  { icon: 'satellite', title: 'SI Finds the Problem', text: 'Satellite analysis and the machine learning forecast show which spots and fields are falling behind what the weather explains.' },
+  { icon: 'camera', title: 'SI Finds the Likely Cause', text: 'On site, Photo SI shows which of 6 categories a patch looks most like: preliminary, for a turf expert to confirm.' },
+  { icon: 'chat', title: 'Solve It Sooner', text: 'Ask the SI agent, plan with the What-If Simulator, and fix the right spot first, before it spreads. A person always makes the final call.' },
 ];
 
 // "What's New in Version 2.0" (2026-12-06). All three parts are built (docs/STATUS.md). Only list
@@ -130,19 +131,20 @@ export default function HomePage() {
         <section className="hero">
           <div className="container hero-grid">
             <div className="hero-copy">
-              <p className="eyebrow">For School, Park &amp; Sports Field Crews · Satellite + SI Forecasting</p>
+              <p className="eyebrow">For School, Park &amp; Sports Field Crews · Find and Solve Turf Problems With SI</p>
               <h1 className="hero-title">
                 Turn free satellite images into an SI inspection map, with forecasts, photo diagnosis
                 and a built-in assistant.
               </h1>
               <p className="hero-sentence">
-                FieldSage SI predicts what each field should look like given recent weather, with a
-                range that shows how sure it is. Fields falling behind get flagged and ranked, so crews
-                know where to inspect first.
+                FieldSage SI finds turf problems early and helps crews solve them sooner. A machine
+                learning model predicts what each field should look like given recent weather, with a
+                range that shows how sure it is, and flags the fields falling behind. Then computer
+                vision suggests the likely cause from a photo, and the SI agent helps plan the fix.
               </p>
               <p className="hero-note hero-extras">
-                Greenness &amp; moisture map layers · What-If Simulator for dry spells and heat waves ·
-                Clouds removed, image date shown
+                Machine perception · Machine learning forecast with an 80% range · Computer vision
+                photo diagnosis · LLM agent
               </p>
               <div className="hero-actions">
                 <Link to="/login" className="btn btn-primary btn-lg">
@@ -159,14 +161,13 @@ export default function HomePage() {
         {/* ---- The 4 main tools (Version 2.0 redesign) ---- */}
         <section id="tools" className="section section-tools" aria-labelledby="tools-title">
           <div className="container">
-            <h2 id="tools-title" className="section-title">Four Tools, One Field</h2>
+            <h2 id="tools-title" className="section-title">Four SI Features: Find the Problem, Then Solve It</h2>
             <p className="lead-sm">
-              FieldSage SI reads free Sentinel-2 satellite images and recent weather, with an SI model
-              tested on local Denver-area fields, to show which parts of a park or sports field may
-              warrant a closer look. Turf teams walk to the right spots first, then use the Photo SI
-              on a problem patch to see what is most likely causing the bad grass. The SI agent lets
-              you explore even more: ask which field needs a visit first, how a field has changed, or
-              what a dry or hot spell might do.
+              Two SI features find the problem: satellite analysis shows where the grass is
+              struggling, and a machine learning model tested on Denver-area fields shows whether that
+              is normal for the weather. Two more help solve it: Photo SI suggests what is most likely
+              causing the bad grass, and the SI agent explains the results and helps plan what to do,
+              from which field to visit first to what a dry or hot spell might do.
             </p>
             <div className="tool-grid">
               {MAIN_TOOLS.map((t) => (
@@ -252,7 +253,7 @@ export default function HomePage() {
         <section id="features" className="section section-tint" aria-labelledby="features-title">
           <div className="container">
             <p className="eyebrow">Features</p>
-            <h2 id="features-title" className="section-title">Everything From Drawing Your Field to Checking a Photo on Site</h2>
+            <h2 id="features-title" className="section-title">Every Tool for Finding and Solving Turf Problems</h2>
             <div className="feature-grid">
               {FEATURES.map((f) => (
                 <div className="feature-card" key={f.title}>
@@ -345,7 +346,7 @@ export default function HomePage() {
             <div className="cta-banner">
               <div>
                 <h2>Try FieldSage SI on Your Field</h2>
-                <p>Outline a park or sports field and get a real satellite check, usually within a minute. Then check a photo of any problem spot.</p>
+                <p>Outline a park or sports field and let SI find the problem spots, usually within a minute. Then check a photo to learn the likely cause and fix it sooner.</p>
               </div>
               <Link to="/login" className="btn btn-gold btn-lg">
                 Start an Inspection <Icon name="arrowRight" size={18} />
