@@ -133,8 +133,7 @@ export default function HomePage() {
             <div className="hero-copy">
               <p className="eyebrow">For School, Park &amp; Sports Field Crews · Find and Solve Turf Problems With SI</p>
               <h1 className="hero-title">
-                Turn free satellite images into an SI inspection map, with forecasts, photo diagnosis
-                and a built-in assistant.
+                Spot turf stress. Predict what’s next. Let AI guide your next move.
               </h1>
               <p className="hero-sentence">
                 FieldSage SI finds turf problems early and helps crews solve them sooner. A machine

@@ -35,6 +35,7 @@ text/ink #0a1a33, muted #4f6584, accent-soft #eaf2fe, sidebar #0b2147 (hover #16
 .section-tint #e4edfa (redesign.css). Fonts: IBM Plex Sans (text + headings) + IBM Plex Mono (--font-mono:
 eyebrows, key numbers, result numbers, step numbers), index.html Google Fonts link updated (Space
 Grotesk + Inter no longer loaded). Data colors unchanged. check_contrast 37/37 pass.
+**HERO H1 (2026-12-19, student, exact wording):** "Spot turf stress. Predict what’s next. Let AI guide your next move."
 The TurfSage SI notes below describe branch `v3` (the name was changed again on `v2-redesign`).
 
 **VERSION 2.0 (2026-12-06, branch `v3`, for the Presidential SI Challenge):** the app is now called
