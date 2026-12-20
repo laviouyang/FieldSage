@@ -58,7 +58,8 @@ app = FastAPI(title="FieldSage SI backend")
 # We allow ONLY our own frontend, not every website.
 # The FRONTEND_ORIGINS setting replaces this whole list (addresses separated by commas).
 DEFAULT_ORIGINS = ("http://localhost:5173,http://127.0.0.1:5173,"
-                   "https://fieldsage.onrender.com,"                 # the website (Render)
+                   "https://fieldsagesi.onrender.com,"               # the website (Render, real address)
+                   "https://fieldsage.onrender.com,"                 # planned address (kept)
                    "https://spectralturf-frontend.onrender.com")  # its old address, still allowed
 FRONTEND_ORIGINS = os.getenv("FRONTEND_ORIGINS", DEFAULT_ORIGINS).split(",")
 # (The rule itself is switched on at the very end of this file.)
