@@ -136,10 +136,7 @@ export default function HomePage() {
                 Spot turf stress. Predict what’s next. Let AI guide your next move.
               </h1>
               <p className="hero-sentence">
-                FieldSage SI finds turf problems early and helps crews solve them sooner. A machine
-                learning model predicts what each field should look like given recent weather, with a
-                range that shows how sure it is, and flags the fields falling behind. Then computer
-                vision suggests the likely cause from a photo, and the SI agent helps plan the fix.
+                Discover lawn stress, predict future changes, and let AI help you decide your next move.
               </p>
               <p className="hero-note hero-extras">
                 Machine perception · Machine learning forecast with an 80% range · Computer vision

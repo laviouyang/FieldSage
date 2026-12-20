@@ -36,6 +36,7 @@ text/ink #0a1a33, muted #4f6584, accent-soft #eaf2fe, sidebar #0b2147 (hover #16
 eyebrows, key numbers, result numbers, step numbers), index.html Google Fonts link updated (Space
 Grotesk + Inter no longer loaded). Data colors unchanged. check_contrast 37/37 pass.
 **HERO H1 (2026-12-19, student, exact wording):** "Spot turf stress. Predict what’s next. Let AI guide your next move."
+**HERO SENTENCE (2026-12-20, student, exact wording):** "Discover lawn stress, predict future changes, and let AI help you decide your next move."
 The TurfSage SI notes below describe branch `v3` (the name was changed again on `v2-redesign`).
 
 **VERSION 2.0 (2026-12-06, branch `v3`, for the Presidential SI Challenge):** the app is now called
