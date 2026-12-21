@@ -133,10 +133,10 @@ export default function HomePage() {
             <div className="hero-copy">
               <p className="eyebrow">For School, Park &amp; Sports Field Crews · Find and Solve Turf Problems With SI</p>
               <h1 className="hero-title">
-                Spot turf stress. Predict what’s next. Let AI guide your next move.
+                Spot turf stress. Predict what’s next. Let SI guide your next move.
               </h1>
               <p className="hero-sentence">
-                Discover lawn stress, predict future changes, and let AI help you decide your next move.
+                Discover lawn stress, predict future changes, and let SI help you decide your next move.
               </p>
               <p className="hero-note hero-extras">
                 Machine perception · Machine learning forecast with an 80% range · Computer vision

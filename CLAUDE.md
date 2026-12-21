@@ -35,8 +35,8 @@ text/ink #0a1a33, muted #4f6584, accent-soft #eaf2fe, sidebar #0b2147 (hover #16
 .section-tint #e4edfa (redesign.css). Fonts: IBM Plex Sans (text + headings) + IBM Plex Mono (--font-mono:
 eyebrows, key numbers, result numbers, step numbers), index.html Google Fonts link updated (Space
 Grotesk + Inter no longer loaded). Data colors unchanged. check_contrast 37/37 pass.
-**HERO H1 (2026-12-19, student, exact wording):** "Spot turf stress. Predict what’s next. Let AI guide your next move."
-**HERO SENTENCE (2026-12-20, student, exact wording):** "Discover lawn stress, predict future changes, and let AI help you decide your next move."
+**HERO H1 (2026-12-19, student, exact wording):** "Spot turf stress. Predict what’s next. Let SI guide your next move." (2026-12-21: AI -> SI at the student's request)
+**HERO SENTENCE (2026-12-20, student, exact wording):** "Discover lawn stress, predict future changes, and let SI help you decide your next move." (AI -> SI 2026-12-21)
 **REAL WEBSITE ADDRESS (2026-12-20):** the Render static site is https://fieldsagesi.onrender.com (service "FieldSageSI"), not fieldsage.onrender.com. Its Redirect/Rewrite rules must be /api/* -> https://spectralturf-backend.onrender.com/api/* (Rewrite) FIRST, then /* -> /index.html (Rewrite). Added to DEFAULT_ORIGINS.
 The TurfSage SI notes below describe branch `v3` (the name was changed again on `v2-redesign`).
 
